@@ -1,0 +1,28 @@
+﻿kode,indikator,periode,nilai,satuan,asal_data,dasar
+I1,Bed Occupancy Rate (BOR),2025,67.61,%,Simulasi,"Garis tren lurus dari data asli 2020–2024 di Buku Profil Tabel III.1 (46; 38; 54; 58,56; 62,16), diteruskan ke 2025."
+I1,Bed Occupancy Rate (BOR),2026,72.9,%,Simulasi,"Garis tren lurus dari data asli 2020–2024 di Buku Profil Tabel III.1 (46; 38; 54; 58,56; 62,16), diteruskan ke 2026."
+I2,Average Length of Stay (AvLOS),2025,4,hari,Simulasi,"Garis tren lurus dari data asli 2020–2024 di Buku Profil Tabel III.1 (4; 4; 4; 4; 4), diteruskan ke 2025."
+I2,Average Length of Stay (AvLOS),2026,4,hari,Simulasi,"Garis tren lurus dari data asli 2020–2024 di Buku Profil Tabel III.1 (4; 4; 4; 4; 4), diteruskan ke 2026."
+I3,Turn Over Interval (TOI),2025,2.4,hari,Simulasi,"Garis tren lurus dari data asli 2020–2024 di Buku Profil Tabel III.1 (4; 5; 3; 3; 3), diteruskan ke 2025."
+I3,Turn Over Interval (TOI),2026,2,hari,Simulasi,"Garis tren lurus dari data asli 2020–2024 di Buku Profil Tabel III.1 (4; 5; 3; 3; 3), diteruskan ke 2026."
+I4,Bed Turn Over (BTO),2025,71.9,kali/tahun,Simulasi,"Garis tren lurus dari data asli 2020–2024 di Buku Profil Tabel III.1 (54; 44; 63; 73; 61), diteruskan ke 2025."
+I4,Bed Turn Over (BTO),2026,76.2,kali/tahun,Simulasi,"Garis tren lurus dari data asli 2020–2024 di Buku Profil Tabel III.1 (54; 44; 63; 73; 61), diteruskan ke 2026."
+I5,Net Death Rate (NDR),2025,10.2,‰,Simulasi,"Garis tren lurus dari data asli 2020–2024 di Buku Profil Tabel III.1 (7; 15; 9; 7,31; 11,31), diteruskan ke 2025."
+I5,Net Death Rate (NDR),2026,10.3,‰,Simulasi,"Garis tren lurus dari data asli 2020–2024 di Buku Profil Tabel III.1 (7; 15; 9; 7,31; 11,31), diteruskan ke 2026."
+I6,Gross Death Rate (GDR),2025,42.97,‰,Simulasi,"Garis tren lurus dari data asli 2020–2024 di Buku Profil Tabel III.1 (45; 69; 52; 41,99; 45,59), diteruskan ke 2025."
+I6,Gross Death Rate (GDR),2026,40.38,‰,Simulasi,"Garis tren lurus dari data asli 2020–2024 di Buku Profil Tabel III.1 (45; 69; 52; 41,99; 45,59), diteruskan ke 2026."
+K1,Cost Recovery Rate (CRR),2025,51.79,%,Simulasi,"Estimasi CRR 2024 (51%), dengan pendapatan naik 5,1% dan belanja naik 3,5% per tahun. Keduanya asumsi di RBA 2024 hlm. 23."
+K2,Realisasi pendapatan terhadap target,2025,110.08,%,Simulasi,"Pendapatan naik 5,1% per tahun (RBA 2024 hlm. 23). Target dibuat 95,47% dari pendapatan tahun sebelumnya, sama seperti target 2024 terhadap realisasi 2023. RBA 2025 belum tersedia."
+K3,Pertumbuhan pendapatan tahunan,2025,5.1,%,Simulasi,"Memakai asumsi pertumbuhan pasar 5,1% (RBA 2024 hlm. 23). Targetnya juga 5,1%, jadi capaiannya pasti 100% dan tidak boleh dibaca sebagai prestasi."
+K1,Cost Recovery Rate (CRR),2026,52.59,%,Simulasi,"Estimasi CRR 2024 (51%), dengan pendapatan naik 5,1% dan belanja naik 3,5% per tahun. Keduanya asumsi di RBA 2024 hlm. 23."
+K2,Realisasi pendapatan terhadap target,2026,110.08,%,Simulasi,"Pendapatan naik 5,1% per tahun (RBA 2024 hlm. 23). Target dibuat 95,47% dari pendapatan tahun sebelumnya, sama seperti target 2024 terhadap realisasi 2023. RBA 2026 belum tersedia."
+K3,Pertumbuhan pendapatan tahunan,2026,5.1,%,Simulasi,"Memakai asumsi pertumbuhan pasar 5,1% (RBA 2024 hlm. 23). Targetnya juga 5,1%, jadi capaiannya pasti 100% dan tidak boleh dibaca sebagai prestasi."
+L1,Karyawan dengan pelatihan ≥ 20 jam/tahun,2023,52.3,%,Simulasi,"Angka simulasi 2024 dipakai ulang (data latihan RSUD “X”, Modul Pertemuan 5). Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya."
+L2,Turnover karyawan,2023,12.1,%,Simulasi,"Angka simulasi 2024 dipakai ulang (data latihan RSUD “X”, Modul Pertemuan 5). Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya."
+L3,Unit layanan yang memakai RME,2023,90,%,Simulasi,Angka asumsi kelompok untuk 2024 dipakai ulang. Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya.
+L1,Karyawan dengan pelatihan ≥ 20 jam/tahun,2025,52.3,%,Simulasi,"Angka simulasi 2024 dipakai ulang (data latihan RSUD “X”, Modul Pertemuan 5). Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya."
+L2,Turnover karyawan,2025,12.1,%,Simulasi,"Angka simulasi 2024 dipakai ulang (data latihan RSUD “X”, Modul Pertemuan 5). Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya."
+L3,Unit layanan yang memakai RME,2025,90,%,Simulasi,Angka asumsi kelompok untuk 2024 dipakai ulang. Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya.
+L1,Karyawan dengan pelatihan ≥ 20 jam/tahun,2026,52.3,%,Simulasi,"Angka simulasi 2024 dipakai ulang (data latihan RSUD “X”, Modul Pertemuan 5). Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya."
+L2,Turnover karyawan,2026,12.1,%,Simulasi,"Angka simulasi 2024 dipakai ulang (data latihan RSUD “X”, Modul Pertemuan 5). Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya."
+L3,Unit layanan yang memakai RME,2026,90,%,Simulasi,Angka asumsi kelompok untuk 2024 dipakai ulang. Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya.
