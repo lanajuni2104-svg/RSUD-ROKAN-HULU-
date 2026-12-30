@@ -1,6 +1,10 @@
-# Situs statis: tidak perlu perintah build.
+# Situs statis di folder public, penyimpanan bersama di netlify/functions.
 [build]
-  publish = "."
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 [[headers]]
   for = "/*"

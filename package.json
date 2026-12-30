@@ -1,0 +1,8 @@
+{
+  "name": "rapor-kinerja-rs",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Rapor kinerja BSC dan INM, proyek mahasiswa Kelompok 10 SAR767",
+  "type": "module",
+  "dependencies": { "@netlify/blobs": "11.1.15" }
+}

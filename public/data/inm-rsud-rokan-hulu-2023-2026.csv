@@ -1,0 +1,46 @@
+﻿tahun,bulan,kebersihan_tangan,apd,identifikasi_pasien,sc_emergensi,waktu_tunggu_rj,penundaan_operasi_elektif,visite_dokter,hasil_kritis_lab,fornas,clinical_pathway,risiko_jatuh,tanggap_komplain,kepuasan_pasien,catatan,sumber
+2023,1,65.0,75.0,100.0,100.0,50.55,100.0,80.34,100.0,92.11,100.0,100.0,10.0,,Penundaan 100% dan komplain 10% janggal,https://keslan.kemkes.go.id/inm?tahun=2023&bulan=&search=Rokan+Hulu
+2023,2,82.0,82.0,100.0,100.0,27.03,0.0,74.07,100.0,94.09,86.67,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2023&bulan=&search=Rokan+Hulu
+2023,3,65.0,60.0,100.0,100.0,100.0,0.74,90.0,100.0,96.53,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2023&bulan=&search=Rokan+Hulu
+2023,4,74.5,83.0,100.0,100.0,52.64,6.52,95.98,100.0,91.34,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2023&bulan=&search=Rokan+Hulu
+2023,5,78.24,62.0,100.0,100.0,60.0,7.89,27.19,100.0,91.6,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2023&bulan=&search=Rokan+Hulu
+2023,6,77.0,74.0,100.0,100.0,100.0,4.94,80.0,100.0,86.95,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2023&bulan=&search=Rokan+Hulu
+2023,7,74.45,73.0,100.0,100.0,100.0,5.69,95.72,100.0,88.5,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2023&bulan=&search=Rokan+Hulu
+2023,8,83.5,72.0,100.0,100.0,100.0,2.94,100.0,97.22,83.35,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2023&bulan=&search=Rokan+Hulu
+2023,9,79.64,88.0,100.0,100.0,61.11,5.31,96.27,100.0,90.41,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2023&bulan=&search=Rokan+Hulu
+2023,10,88.12,73.0,100.0,100.0,28.65,3.96,88.27,100.0,96.0,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2023&bulan=&search=Rokan+Hulu
+2023,11,71.97,73.0,100.0,100.0,100.0,5.38,98.01,100.0,91.96,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2023&bulan=&search=Rokan+Hulu
+2023,12,81.0,79.0,100.0,100.0,100.0,3.92,94.12,100.0,91.96,100.0,100.0,100.0,96,,https://keslan.kemkes.go.id/inm?tahun=2023&bulan=&search=Rokan+Hulu
+2024,1,71.23,83.0,100.0,100.0,100.0,5.56,96.76,100.0,86.3,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2024&bulan=&search=Rokan+Hulu
+2024,2,74.13,71.0,100.0,100.0,100.0,4.12,100.0,100.0,100.0,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2024&bulan=&search=Rokan+Hulu
+2024,3,71.0,79.0,100.0,100.0,99.71,4.9,93.95,100.0,99.47,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2024&bulan=&search=Rokan+Hulu
+2024,4,85.0,73.0,100.0,100.0,70.07,4.17,95.69,100.0,84.27,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2024&bulan=&search=Rokan+Hulu
+2024,5,88.0,76.0,100.0,100.0,70.33,3.45,99.07,100.0,82.54,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2024&bulan=&search=Rokan+Hulu
+2024,6,53.0,78.0,100.0,100.0,86.15,4.49,98.84,100.0,82.06,100.0,100.0,100.0,28,"Kepuasan 28 di portal; laporan SKM RS: 78,87",https://keslan.kemkes.go.id/inm?tahun=2024&bulan=&search=Rokan+Hulu
+2024,7,51.49,85.0,100.0,100.0,100.0,5.6,99.04,100.0,80.41,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2024&bulan=&search=Rokan+Hulu
+2024,8,53.0,91.0,100.0,100.0,62.64,4.39,99.6,100.0,80.13,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2024&bulan=&search=Rokan+Hulu
+2024,9,57.0,80.0,100.0,100.0,80.49,4.8,99.34,100.0,80.96,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2024&bulan=&search=Rokan+Hulu
+2024,10,55.5,81.0,100.0,100.0,51.08,4.96,93.42,100.0,81.75,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2024&bulan=&search=Rokan+Hulu
+2024,11,57.5,80.0,100.0,100.0,39.71,5.76,99.25,100.0,90.92,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2024&bulan=&search=Rokan+Hulu
+2024,12,59.5,82.0,100.0,100.0,73.31,3.23,99.09,100.0,87.87,100.0,100.0,100.0,79.5,,https://keslan.kemkes.go.id/inm?tahun=2024&bulan=&search=Rokan+Hulu
+2025,1,57.0,91.0,100.0,100.0,57.44,2.73,99.77,100.0,89.55,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2025&bulan=&search=Rokan+Hulu
+2025,2,67.0,0.0,100.0,100.0,58.37,4.42,99.4,100.0,85.28,100.0,99.14,100.0,,APD 0% janggal,https://keslan.kemkes.go.id/inm?tahun=2025&bulan=&search=Rokan+Hulu
+2025,3,54.0,84.0,94.12,100.0,80.72,0.0,98.7,100.0,86.3,100.0,94.34,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2025&bulan=&search=Rokan+Hulu
+2025,4,60.5,94.0,100.0,100.0,76.03,4.64,98.78,100.0,84.61,100.0,91.34,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2025&bulan=&search=Rokan+Hulu
+2025,5,76.0,93.0,100.0,100.0,72.13,4.35,99.19,100.0,84.06,100.0,89.45,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2025&bulan=&search=Rokan+Hulu
+2025,6,65.0,95.0,99.84,100.0,75.56,4.27,98.62,100.0,85.13,100.0,94.85,100.0,80,,https://keslan.kemkes.go.id/inm?tahun=2025&bulan=&search=Rokan+Hulu
+2025,7,79.5,100.0,99.0,100.0,73.08,5.51,99.81,100.0,80.31,100.0,91.52,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2025&bulan=&search=Rokan+Hulu
+2025,8,63.0,93.0,100.0,100.0,79.12,5.08,98.07,100.0,90.94,100.0,93.43,100.0,,Baris identik dengan September 2025,https://keslan.kemkes.go.id/inm?tahun=2025&bulan=&search=Rokan+Hulu
+2025,9,63.0,93.0,100.0,100.0,79.12,5.08,98.07,100.0,90.94,100.0,93.43,100.0,,Baris identik dengan Agustus 2025,https://keslan.kemkes.go.id/inm?tahun=2025&bulan=&search=Rokan+Hulu
+2025,10,61.0,85.0,100.0,100.0,71.16,5.88,97.8,100.0,92.33,100.0,77.85,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2025&bulan=&search=Rokan+Hulu
+2025,11,59.5,88.0,100.0,100.0,86.92,4.08,98.5,100.0,92.33,100.0,77.85,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2025&bulan=&search=Rokan+Hulu
+2025,12,59.0,88.0,100.0,100.0,79.95,6.12,98.03,100.0,90.51,100.0,100.0,100.0,80,,https://keslan.kemkes.go.id/inm?tahun=2025&bulan=&search=Rokan+Hulu
+2026,1,62.5,83.0,100.0,100.0,79.99,5.51,99.2,100.0,90.74,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2026&bulan=&search=Rokan+Hulu
+2026,2,70.0,91.0,100.0,100.0,81.95,3.67,97.7,100.0,84.87,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2026&bulan=&search=Rokan+Hulu
+2026,3,78.0,89.0,100.0,100.0,85.34,5.33,90.7,100.0,88.86,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2026&bulan=&search=Rokan+Hulu
+2026,4,76.0,92.0,100.0,100.0,63.75,4.58,98.77,100.0,90.32,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2026&bulan=&search=Rokan+Hulu
+2026,5,73.5,93.0,100.0,100.0,75.25,4.76,99.16,100.0,88.89,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2026&bulan=&search=Rokan+Hulu
+2026,6,73.0,91.0,100.0,100.0,77.29,4.8,99.49,100.0,89.89,100.0,100.0,100.0,76.61,,https://keslan.kemkes.go.id/inm?tahun=2026&bulan=&search=Rokan+Hulu
+2026,7,73.0,90.0,100.0,100.0,81.4,4.93,99.02,100.0,89.92,100.0,100.0,0.0,,Komplain 0% janggal,https://keslan.kemkes.go.id/inm?tahun=2026&bulan=&search=Rokan+Hulu
+2026,8,77.5,92.0,100.0,100.0,76.2,3.82,99.02,100.0,95.21,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2026&bulan=&search=Rokan+Hulu
+2026,9,75.5,94.0,100.0,100.0,66.61,3.8,98.51,100.0,89.19,100.0,100.0,100.0,,,https://keslan.kemkes.go.id/inm?tahun=2026&bulan=&search=Rokan+Hulu
