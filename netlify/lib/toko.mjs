@@ -6,7 +6,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 const KUNCI = 'utama';
 export const MAKS_RIWAYAT = 2000;
 const TAHUN = ['2023', '2024', '2025', '2026'];
-const KPI = ['K1', 'K2', 'K3', 'I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'L1', 'L2', 'L3'];   // KPI lain mengikuti data INM
+const KPI = ['K1', 'K2', 'K3', 'K4', 'K5', 'I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'L1', 'L2', 'L3', 'L5'];   // KPI lain mengikuti data INM
 const INM = ['tangan', 'apd', 'identitas', 'jatuh', 'sc', 'visite', 'lab', 'fornas', 'cp', 'tunggu', 'tunda', 'komplain', 'kepuasan'];
 const ASAL = ['asli', 'estimasi', 'simulasi', 'input'];
 const STATUS = ['Belum mulai', 'Berjalan', 'Selesai'];

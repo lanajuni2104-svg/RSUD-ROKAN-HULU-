@@ -352,6 +352,13 @@ details>div{padding:0 2px 16px;display:grid;gap:10px;max-width:82ch}
   .tim{padding:14px 0 0;max-width:none;font-size:8.5pt;break-inside:avoid;break-before:avoid}
 }
 
+/* Uji data */
+.kisi-uji{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 18px;align-items:start}
+.kisi-uji input,.isian-uji input{width:100%;text-align:right;font-variant-numeric:tabular-nums}
+.isian-uji td input{min-width:92px}
+.dua-uji{display:flex;gap:8px}
+.luar{color:var(--merah-t);font-weight:600}
+
 </style>
 </head>
 <body>
@@ -414,114 +421,130 @@ const PERSPEKTIF = {
 
 /* jenis: 1 = makin besar makin baik, 2 = makin kecil makin baik, 3 = harus dalam rentang */
 const KPI = [
-  {id:'K1',p:'K',nama:'Cost Recovery Rate (CRR)',pendek:'CRR',sasaran:'Keuangan makin mandiri',jenis:1,satuan:'%',tipe:'lag',
+  /* "kode" yang tampil mengikuti Modul Pertemuan 6 (K1 POBO, K2 piutang). "id" adalah kunci data di server, jadi jangan diubah. */
+  {id:'K4',kode:'K1',p:'K',nama:'Pendapatan terhadap Biaya Operasional (POBO)',pendek:'POBO',sasaran:'Keuangan makin mandiri',jenis:1,satuan:'%',tipe:'lag',
+   rumus:'Pendapatan layanan ÷ biaya operasional × 100%',data:'Bagian Keuangan: laporan operasional BLUD',
+   rba:null,nas:{v:80,s:'Modul Pertemuan 6'},catTarget:'RBA 2024 tidak menetapkan target POBO. Biaya operasional tidak memuat investasi, jadi POBO biasanya lebih tinggi daripada CRR.',
+   komp:[['pendapatan','Pendapatan layanan, tanpa subsidi (Rp)'],['biaya','Biaya operasional (Rp)']],hitung:c=>c.pendapatan/c.biaya*100,
+   nilai:{2024:{v:52.07,a:'estimasi',s:'rba',c:'Dari RBA 2024: pendapatan Rp38 miliar. Total belanja diperkirakan Rp74,51 miliar (subsidi pemerintah 49%, hlm. 24), dikurangi belanja modal BLUD Rp1,53 miliar (hlm. iii). Belanja modal dari APBD belum diketahui, jadi POBO sebenarnya bisa lebih tinggi.'}}},
+  {id:'K5',kode:'K2',p:'K',nama:'Lama penagihan piutang',pendek:'Penagihan piutang',sasaran:'Piutang cepat tertagih',jenis:2,satuan:'hari',tipe:'lag',
+   rumus:'Piutang usaha ÷ pendapatan layanan × 360 hari',data:'Bagian Keuangan dan Casemix: neraca dan laporan operasional',
+   rba:null,nas:{v:60,s:'Modul Pertemuan 6'},
+   komp:[['piutang','Piutang usaha (Rp)'],['pendapatan','Pendapatan layanan setahun (Rp)']],hitung:c=>c.piutang/c.pendapatan*360,
+   nilai:{2024:{v:66,a:'simulasi',s:'modul',c:'Data latihan RSUD "X" dari Modul Pertemuan 6. Piutang RSUD Rokan Hulu tidak dipublikasikan.'}}},
+  {id:'K1',kode:'K3',p:'K',nama:'Cost Recovery Rate (CRR)',pendek:'CRR',sasaran:'Keuangan makin mandiri',jenis:1,satuan:'%',tipe:'lag',
    rumus:'Pendapatan layanan ÷ total belanja × 100%',data:'Bagian Keuangan: laporan realisasi anggaran BLUD dan APBD',
    rba:{v:65,s:'RBA hlm. 40'},nas:{v:40,s:'SPM RS, Kepmenkes 129/2008'},
    komp:[['pendapatan','Pendapatan layanan (Rp)'],['belanja','Total belanja, termasuk APBD (Rp)']],hitung:c=>c.pendapatan/c.belanja*100,
    nilai:{2023:{v:44.4,a:'estimasi',s:'rba',c:'100% − asumsi subsidi 55,60% (RBA hlm. 14).'},
           2024:{v:51,a:'estimasi',s:'rba',c:'100% − asumsi subsidi pemerintah 49% (RBA hlm. 24). Realisasi belanja RS belum tersedia untuk umum, jadi angka ini perlu diganti begitu laporan realisasi anggaran didapat.'}}},
-  {id:'K2',p:'K',nama:'Realisasi pendapatan terhadap target',pendek:'Pendapatan vs target',sasaran:'Pendapatan mencapai target RBA',jenis:1,satuan:'%',tipe:'lag',
+  {id:'K2',kode:'K4',p:'K',nama:'Realisasi pendapatan terhadap target',pendek:'Pendapatan vs target',sasaran:'Pendapatan mencapai target RBA',jenis:1,satuan:'%',tipe:'lag',
    rumus:'Realisasi pendapatan ÷ target pendapatan RBA × 100%',data:'Bagian Keuangan: laporan pendapatan BLUD',
    rba:{v:100,s:'Target RBA Rp38 miliar, hlm. 47',th:{2023:{v:100,s:'Prognosa 2023 perubahan, RBA hlm. 47'},2025:{v:100,s:'Target RBA 2025 belum ada, disimulasikan'},2026:{v:100,s:'Target RBA 2026 belum ada, disimulasikan'}}},nas:null,
    komp:[['pendapatan','Realisasi pendapatan (Rp)'],['target','Target pendapatan RBA (Rp)']],hitung:c=>c.pendapatan/c.target*100,
    nilai:{2023:{komp:{pendapatan:39801116651,target:38554454865},a:'estimasi',s:'rba',c:'Realisasi dari Buku Profil Tabel III.43. Pembandingnya prognosa pendapatan 2023 perubahan di RBA 2024 hlm. 47, bukan target awal tahun, jadi hasilnya estimasi.'},
           2024:{komp:{pendapatan:45335461835.17,target:38000000000},a:'asli',s:'profil',c:'Realisasi dari Buku Profil Tabel III.43, target dari RBA hlm. 47.'}}},
-  {id:'K3',p:'K',nama:'Pertumbuhan pendapatan tahunan',pendek:'Pertumbuhan',sasaran:'Pendapatan tumbuh sehat',jenis:1,satuan:'%',tipe:'lag',
+  {id:'K3',kode:'K5',p:'K',nama:'Pertumbuhan pendapatan tahunan',pendek:'Pertumbuhan',sasaran:'Pendapatan tumbuh sehat',jenis:1,satuan:'%',tipe:'lag',
    rumus:'(Pendapatan tahun ini − tahun lalu) ÷ tahun lalu × 100%',data:'Bagian Keuangan: laporan pendapatan BLUD',
    rba:{v:5.1,s:'Usulan kelompok: asumsi pertumbuhan pasar, RBA hlm. 23',th:{2023:{v:8,s:'Usulan kelompok: asumsi pertumbuhan pasar 2023, RBA hlm. 14'}}},nas:null,
    komp:[['kini','Pendapatan tahun ini (Rp)'],['lalu','Pendapatan tahun lalu (Rp)']],hitung:c=>(c.kini-c.lalu)/c.lalu*100,
    nilai:{2023:{komp:{kini:39801116651,lalu:28560996571},a:'asli',s:'profil',c:'Buku Profil Tabel III.43.'},
           2024:{komp:{kini:45335461835.17,lalu:39801116651},a:'asli',s:'profil',c:'Buku Profil Tabel III.43. RBA tidak menetapkan target pertumbuhan, jadi targetnya usulan kelompok.'}}},
 
-  {id:'C1',p:'C',nama:'Indeks Kepuasan Masyarakat (IKM)',pendek:'IKM',sasaran:'Pasien puas',jenis:1,satuan:'indeks',tipe:'lag',inm:'kepuasan',
+  {id:'C1',kode:'C1',p:'C',nama:'Indeks Kepuasan Masyarakat (IKM)',pendek:'IKM',sasaran:'Pasien puas',jenis:1,satuan:'indeks',tipe:'lag',inm:'kepuasan',
    rumus:'Rata-rata nilai 9 unsur (skala 1–4) × 25',data:'Humas: Survei Kepuasan Masyarakat tiap semester',
    rba:null,nas:{v:76.61,s:'PMK 30/2022'},catTarget:'RBA memakai persentase kepuasan per unit (70–90%), satuannya berbeda sehingga tidak dibandingkan.'},
-  {id:'C2',p:'C',nama:'Waktu tunggu rawat jalan ≤ 60 menit',pendek:'Waktu tunggu',sasaran:'Layanan tepat waktu',jenis:1,satuan:'%',tipe:'lag',inm:'tunggu',
+  {id:'C2',kode:'C2',p:'C',nama:'Waktu tunggu rawat jalan ≤ 60 menit',pendek:'Waktu tunggu',sasaran:'Layanan tepat waktu',jenis:1,satuan:'%',tipe:'lag',inm:'tunggu',
    rumus:'Pasien menunggu ≤ 60 menit ÷ pasien diobservasi × 100%',data:'Instalasi Rawat Jalan: observasi atau antrean SIMRS',
    rba:null,nas:{v:80,s:'PMK 30/2022'},catTarget:'RBA menetapkan waktu tunggu 30 menit (hlm. 26). Ukurannya menit, bukan persen pasien.'},
-  {id:'C3',p:'C',nama:'Kecepatan waktu tanggap komplain',pendek:'Tanggap komplain',sasaran:'Keluhan ditangani tuntas',jenis:1,satuan:'%',tipe:'lag',inm:'komplain',
+  {id:'C3',kode:'C3',p:'C',nama:'Kecepatan waktu tanggap komplain',pendek:'Tanggap komplain',sasaran:'Keluhan ditangani tuntas',jenis:1,satuan:'%',tipe:'lag',inm:'komplain',
    rumus:'Komplain ditanggapi sesuai batas waktu ÷ komplain disurvei × 100%',data:'Unit Informasi dan Pengaduan: log pengaduan',
    rba:null,nas:{v:80,s:'PMK 30/2022'}},
 
-  {id:'I1',p:'I',nama:'Bed Occupancy Rate (BOR)',pendek:'BOR',sasaran:'Tempat tidur terpakai efisien',jenis:3,satuan:'%',tipe:'lead',
+  {id:'I1',kode:'I1',p:'I',nama:'Bed Occupancy Rate (BOR)',pendek:'BOR',sasaran:'Tempat tidur terpakai efisien',jenis:3,satuan:'%',tipe:'lead',
    rumus:'Hari perawatan ÷ (tempat tidur × hari periode) × 100%',data:'Rekam Medis: sensus harian rawat inap',
    tt:{depkes:{v:[60,85],s:'Depkes RI 2005'},bj:{v:[75,85],s:'Barber-Johnson'}},
    komp:[['hp','Hari perawatan'],['tt','Jumlah tempat tidur'],['hari','Hari dalam periode']],hitung:c=>c.hp/(c.tt*c.hari)*100,
    nilai:{2020:{v:46},2021:{v:38},2022:{v:54},2023:{v:58.56},
           2024:{v:62.16,c:'Buku Profil Tabel III.1. Dinkes Riau mencatat 52,9% karena memakai 126 tempat tidur, sedangkan profil RS mencatat 109.'}},a:'asli',s:'profil'},
-  {id:'I2',p:'I',nama:'Average Length of Stay (AvLOS)',pendek:'AvLOS',sasaran:'Lama rawat wajar',jenis:3,satuan:'hari',tipe:'lead',
+  {id:'I2',kode:'I2',p:'I',nama:'Average Length of Stay (AvLOS)',pendek:'AvLOS',sasaran:'Lama rawat wajar',jenis:3,satuan:'hari',tipe:'lead',
    rumus:'Jumlah lama dirawat ÷ pasien keluar (hidup + mati)',data:'Rekam Medis: sensus harian rawat inap',
    tt:{depkes:{v:[6,9],s:'Depkes RI 2005'},bj:{v:[3,12],s:'Barber-Johnson'}},
    komp:[['lama','Jumlah lama dirawat (hari)'],['keluar','Pasien keluar (hidup + mati)']],hitung:c=>c.lama/c.keluar,
    nilai:{2020:{v:4},2021:{v:4},2022:{v:4},2023:{v:4},2024:{v:4,c:'Buku Profil Tabel III.1. Lama rawat singkat belum tentu buruk: baik bila pasien pulang karena sembuh. Periksa dulu data pasien yang dirawat ulang.'}},a:'asli',s:'profil'},
-  {id:'I3',p:'I',nama:'Turn Over Interval (TOI)',pendek:'TOI',sasaran:'Jeda tempat tidur kosong pendek',jenis:3,satuan:'hari',tipe:'lead',
+  {id:'I3',kode:'I3',p:'I',nama:'Turn Over Interval (TOI)',pendek:'TOI',sasaran:'Jeda tempat tidur kosong pendek',jenis:3,satuan:'hari',tipe:'lead',
    rumus:'((Tempat tidur × hari) − hari perawatan) ÷ pasien keluar',data:'Rekam Medis: sensus harian rawat inap',
    tt:{depkes:{v:[1,3],s:'Depkes RI 2005'},bj:{v:[1,3],s:'Barber-Johnson'}},
    komp:[['tt','Jumlah tempat tidur'],['hari','Hari dalam periode'],['hp','Hari perawatan'],['keluar','Pasien keluar (hidup + mati)']],hitung:c=>(c.tt*c.hari-c.hp)/c.keluar,
    nilai:{2020:{v:4},2021:{v:5},2022:{v:3},2023:{v:3},2024:{v:3,c:'Buku Profil Tabel III.1. Angka ini cocok dengan 126 tempat tidur; dengan 109 tempat tidur hasilnya sekitar 2 hari.'}},a:'asli',s:'profil'},
-  {id:'I4',p:'I',nama:'Bed Turn Over (BTO)',pendek:'BTO',sasaran:'Perputaran tempat tidur wajar',jenis:3,satuan:'kali/tahun',tipe:'lead',
+  {id:'I4',kode:'I4',p:'I',nama:'Bed Turn Over (BTO)',pendek:'BTO',sasaran:'Perputaran tempat tidur wajar',jenis:3,satuan:'kali/tahun',tipe:'lead',
    rumus:'Pasien keluar (hidup + mati) ÷ jumlah tempat tidur',data:'Rekam Medis: sensus harian rawat inap',
    tt:{depkes:{v:[40,50],s:'Depkes RI 2005'},bj:{v:30,jenis:1,s:'Barber-Johnson'}},
    komp:[['keluar','Pasien keluar (hidup + mati)'],['tt','Jumlah tempat tidur']],hitung:c=>c.keluar/c.tt,
    nilai:{2020:{v:54},2021:{v:44},2022:{v:63},2023:{v:73},2024:{v:61,c:'Buku Profil Tabel III.1. Angka ini cocok dengan 126 tempat tidur (Dinkes Riau); dengan 109 tempat tidur hasilnya sekitar 71 kali.'}},a:'asli',s:'profil'},
-  {id:'I5',p:'I',nama:'Net Death Rate (NDR)',pendek:'NDR',sasaran:'Kematian setelah 48 jam terkendali',jenis:2,satuan:'‰',tipe:'lag',
+  {id:'I5',kode:'I5',p:'I',nama:'Net Death Rate (NDR)',pendek:'NDR',sasaran:'Kematian setelah 48 jam terkendali',jenis:2,satuan:'‰',tipe:'lag',
    rumus:'Pasien mati ≥ 48 jam dirawat ÷ pasien keluar × 1.000',data:'Rekam Medis: laporan kematian rawat inap',
    rba:null,nas:{v:25,s:'Standar di Buku Profil RSUD, Tabel III.1'},
    komp:[['mati','Pasien mati ≥ 48 jam dirawat'],['keluar','Pasien keluar (hidup + mati)']],hitung:c=>c.mati/c.keluar*1000,
    nilai:{2020:{v:7},2021:{v:15},2022:{v:9},2023:{v:7.31},2024:{v:11.31,c:'Buku Profil Tabel III.1. Naik dari 7,31‰ pada 2023, tetapi masih di bawah batas.'}},a:'asli',s:'profil'},
-  {id:'I6',p:'I',nama:'Gross Death Rate (GDR)',pendek:'GDR',sasaran:'Kematian rawat inap terkendali',jenis:2,satuan:'‰',tipe:'lag',
+  {id:'I6',kode:'I6',p:'I',nama:'Gross Death Rate (GDR)',pendek:'GDR',sasaran:'Kematian rawat inap terkendali',jenis:2,satuan:'‰',tipe:'lag',
    rumus:'Seluruh pasien mati ÷ pasien keluar × 1.000',data:'Rekam Medis: laporan kematian rawat inap',
    rba:null,nas:{v:45,s:'Standar di Buku Profil RSUD, Tabel III.1'},
    komp:[['mati','Pasien keluar mati'],['keluar','Pasien keluar (hidup + mati)']],hitung:c=>c.mati/c.keluar*1000,
    nilai:{2020:{v:45},2021:{v:69},2022:{v:52},2023:{v:41.99},2024:{v:45.59,c:'Buku Profil Tabel III.1. Sedikit melewati batas 45‰, jadi hijau tetapi belum memenuhi target.'}},a:'asli',s:'profil'},
 
-  {id:'L1',p:'L',nama:'Karyawan dengan pelatihan ≥ 20 jam/tahun',pendek:'Pelatihan ≥ 20 jam',sasaran:'SDM kompeten',jenis:1,satuan:'%',tipe:'lead',modal:'Modal manusia',
+  {id:'L1',kode:'L1',p:'L',nama:'Karyawan dengan pelatihan ≥ 20 jam/tahun',pendek:'Pelatihan ≥ 20 jam',sasaran:'SDM kompeten',jenis:1,satuan:'%',tipe:'lead',modal:'Modal manusia',
    rumus:'Karyawan dengan pelatihan ≥ 20 jam ÷ total karyawan × 100%',data:'Seksi Pengembangan SDM: rekap diklat',
    rba:{v:80,s:'RBA hlm. 40'},nas:{v:60,s:'SPM RS, Kepmenkes 129/2008'},
    komp:[['latih','Karyawan dengan pelatihan ≥ 20 jam'],['total','Total karyawan']],hitung:c=>c.latih/c.total*100,
    nilai:{2024:{v:52.3,a:'simulasi',s:'modul',c:'Data latihan RSUD "X" dari Modul Pertemuan 5. Rekap diklat RSUD Rokan Hulu belum tersedia.'}}},
-  {id:'L2',p:'L',nama:'Turnover karyawan',pendek:'Turnover',sasaran:'SDM betah',jenis:3,satuan:'%',tipe:'lead',modal:'Modal manusia',
+  {id:'L2',kode:'L2',p:'L',nama:'Turnover karyawan',pendek:'Turnover',sasaran:'SDM betah',jenis:3,satuan:'%',tipe:'lead',modal:'Modal manusia',
    rumus:'Karyawan keluar ÷ rata-rata jumlah karyawan × 100%',data:'Subbagian Administrasi dan Kepegawaian',
    rba:null,nas:{v:[5,10],s:'Gillies, 1994'},
    komp:[['keluar','Karyawan keluar setahun'],['awal','Jumlah karyawan awal tahun'],['akhir','Jumlah karyawan akhir tahun']],hitung:c=>c.keluar/((c.awal+c.akhir)/2)*100,
    nilai:{2024:{v:12.1,a:'simulasi',s:'modul',c:'Data latihan RSUD "X" dari Modul Pertemuan 5. Karyawan RSUD Rokan Hulu turun dari 570 ke 546, tetapi jumlah yang keluar tidak dipublikasikan.'}}},
-  {id:'L3',p:'L',nama:'Unit layanan yang memakai RME',pendek:'Cakupan RME',sasaran:'Sistem informasi andal',jenis:1,satuan:'%',tipe:'lead',modal:'Modal informasi',
+  {id:'L3',kode:'L3',p:'L',nama:'Unit layanan yang memakai RME',pendek:'Cakupan RME',sasaran:'Sistem informasi andal',jenis:1,satuan:'%',tipe:'lead',modal:'Modal informasi',
    rumus:'Unit layanan memakai RME ÷ seluruh unit layanan × 100%',data:'Instalasi SIMRS dan Rekam Medis',
    rba:null,nas:{v:100,s:'PMK 24/2022'},
    komp:[['rme','Unit layanan yang memakai RME'],['unit','Seluruh unit layanan']],hitung:c=>c.rme/c.unit*100,
    nilai:{2024:{v:90,a:'simulasi',s:'modul',c:'Angka asumsi kelompok. Cakupan RME RSUD Rokan Hulu tidak dipublikasikan.'}}},
-  {id:'L4',p:'L',nama:'Kelengkapan pelaporan INM bulanan',pendek:'Pelaporan INM',sasaran:'Data mutu tersedia tepat waktu',jenis:1,satuan:'%',tipe:'lead',modal:'Modal informasi',lapor:true,
+  {id:'L4',kode:'L4',p:'L',nama:'Kelengkapan pelaporan INM bulanan',pendek:'Pelaporan INM',sasaran:'Data mutu tersedia tepat waktu',jenis:1,satuan:'%',tipe:'lead',modal:'Modal informasi',lapor:true,
    rumus:'Bulan dengan laporan INM ÷ bulan yang sudah jatuh tempo × 100%',data:'Komite Mutu: rekap SIMAR',
-   rba:null,nas:{v:100,s:'Pelaporan bulanan, Juknis SIMAR 2024'}}
+   rba:null,nas:{v:100,s:'Pelaporan bulanan, Juknis SIMAR 2024'}},
+  {id:'L5',kode:'L5',p:'L',nama:'Rata-rata jam pelatihan per karyawan',pendek:'Jam pelatihan',sasaran:'SDM kompeten',jenis:1,satuan:'jam',tipe:'lead',modal:'Modal manusia',
+   rumus:'Total jam pelatihan seluruh karyawan ÷ total karyawan',data:'Seksi Pengembangan SDM: rekap diklat',
+   rba:null,nas:{v:20,s:'Modul Pertemuan 5'},
+   komp:[['jam','Total jam pelatihan seluruh karyawan'],['total','Total karyawan (akhir tahun)']],hitung:c=>c.jam/c.total,
+   nilai:{2024:{v:14,a:'simulasi',s:'modul',c:'Data latihan RSUD "X" dari Modul Pertemuan 5 (6.160 jam ÷ 440 karyawan). Rekap diklat RSUD Rokan Hulu belum tersedia.'}}}
 ];
 
-/* 13 INM. Kode M1–M9 mengikuti Modul Pertemuan 10. Kode MN1–MN4 buatan aplikasi ini. */
+/* 13 INM. Nomor M1–M13 mengikuti urutan PMK 30/2022 Pasal 4 ayat (4), sama dengan portal Kemenkes. "p10" = kode di Modul Pertemuan 10. */
 const INM = [
-  {k:'tangan',kode:'M1',nama:'Kepatuhan kebersihan tangan',pendek:'Kebersihan tangan',g:'m',kel:'Keselamatan pasien & PPI',target:85,jenis:1,aman:true,unit:'Komite PPI',
+  {k:'tangan',kode:'M1',p10:'M1',nama:'Kepatuhan kebersihan tangan',pendek:'Kebersihan tangan',g:'m',kel:'Keselamatan pasien & PPI',target:85,jenis:1,aman:true,unit:'Komite PPI',
    num:'Tindakan kebersihan tangan yang dilakukan',den:'Total peluang kebersihan tangan',eks:'Dihitung per peluang (lima momen WHO), bukan per petugas.'},
-  {k:'apd',kode:'M2',nama:'Kepatuhan penggunaan APD',pendek:'Penggunaan APD',g:'m',kel:'Keselamatan pasien & PPI',target:100,jenis:1,aman:true,unit:'Komite PPI',
+  {k:'apd',kode:'M2',p10:'M2',nama:'Kepatuhan penggunaan APD',pendek:'Penggunaan APD',g:'m',kel:'Keselamatan pasien & PPI',target:100,jenis:1,aman:true,unit:'Komite PPI',
    num:'Petugas yang patuh memakai APD sesuai indikasi',den:'Seluruh petugas yang terindikasi memakai APD',eks:'Hanya petugas yang terindikasi yang masuk penyebut.'},
-  {k:'identitas',kode:'M3',nama:'Kepatuhan identifikasi pasien',pendek:'Identifikasi pasien',g:'m',kel:'Keselamatan pasien & PPI',target:100,jenis:1,aman:true,unit:'Kepala ruangan rawat inap',
+  {k:'identitas',kode:'M3',p10:'M3',nama:'Kepatuhan identifikasi pasien',pendek:'Identifikasi pasien',g:'m',kel:'Keselamatan pasien & PPI',target:100,jenis:1,aman:true,unit:'Kepala ruangan rawat inap',
    num:'Pemberi pelayanan yang mengidentifikasi pasien dengan benar',den:'Pemberi pelayanan yang diobservasi',eks:'Benar bila memakai minimal dua penanda identitas.'},
-  {k:'jatuh',kode:'M4',nama:'Kepatuhan upaya pencegahan risiko pasien jatuh',pendek:'Pencegahan jatuh',g:'m',kel:'Keselamatan pasien & PPI',target:100,jenis:1,aman:true,unit:'Kepala ruangan rawat inap',
-   num:'Pasien risiko tinggi jatuh yang mendapat ketiga upaya pencegahan',den:'Pasien rawat inap risiko tinggi jatuh yang diobservasi',eks:'Asesmen awal, asesmen ulang, dan intervensi harus lengkap ketiganya.'},
-  {k:'sc',kode:'M5',nama:'Waktu tanggap seksio sesarea emergensi',pendek:'SC emergensi',g:'m',kel:'Ketepatan waktu klinis',target:80,jenis:1,unit:'Instalasi Bedah Sentral',
+  {k:'sc',kode:'M4',p10:'M5',nama:'Waktu tanggap seksio sesarea emergensi',pendek:'SC emergensi',g:'m',kel:'Ketepatan waktu klinis',target:80,jenis:1,unit:'Instalasi Bedah Sentral',
    num:'Pasien SC emergensi kategori I yang dioperasi ≤ 30 menit',den:'Pasien yang diputuskan SC emergensi kategori I',eks:'Diukur dari keputusan operasi sampai insisi.'},
-  {k:'visite',kode:'M6',nama:'Kepatuhan waktu visite dokter',pendek:'Visite dokter',g:'m',kel:'Ketepatan waktu klinis',target:80,jenis:1,unit:'Kepala ruangan rawat inap',
-   num:'Pasien yang divisite dokter pukul 06.00–14.00',den:'Pasien yang diobservasi',eks:'Kecualikan pasien yang masuk hari itu dan pasien konsul.'},
-  {k:'lab',kode:'M7',nama:'Pelaporan hasil kritis laboratorium',pendek:'Hasil kritis lab',g:'m',kel:'Ketepatan waktu klinis',target:100,jenis:1,aman:true,unit:'Instalasi Laboratorium',
-   num:'Hasil kritis yang dilaporkan ≤ 30 menit',den:'Hasil kritis yang diobservasi',eks:'Tidak ada pengecualian yang disebut di modul.'},
-  {k:'fornas',kode:'M8',nama:'Kepatuhan penggunaan Formularium Nasional',pendek:'Formularium Nasional',g:'m',kel:'Kepatuhan standar klinis',target:80,jenis:1,unit:'Instalasi Farmasi',
-   num:'R/ yang sesuai Formularium Nasional',den:'R/ dalam lembar resep yang diobservasi',eks:'Kecualikan obat non-Fornas yang disetujui Komite Medik dan direktur, serta pengganti saat stok kosong.'},
-  {k:'cp',kode:'M9',nama:'Kepatuhan terhadap clinical pathway',pendek:'Clinical pathway',g:'m',kel:'Kepatuhan standar klinis',target:80,jenis:1,unit:'Komite Medik',
-   num:'Pelayanan PPA yang sesuai clinical pathway',den:'Seluruh pelayanan PPA pada clinical pathway yang diobservasi',eks:'Kecualikan pulang atas permintaan sendiri, pasien meninggal, dan variasi dengan alasan klinis.'},
-  {k:'tunggu',kode:'MN1',nama:'Waktu tunggu rawat jalan',pendek:'Waktu tunggu rawat jalan',g:'n',kel:'Wilayah manajerial',target:80,jenis:1,unit:'Instalasi Rawat Jalan',
+  {k:'tunggu',kode:'M5',nama:'Waktu tunggu rawat jalan',pendek:'Waktu tunggu rawat jalan',g:'n',kel:'Wilayah manajerial',target:80,jenis:1,unit:'Instalasi Rawat Jalan',
    num:'Pasien rawat jalan dengan waktu tunggu ≤ 60 menit',den:'Pasien rawat jalan yang diobservasi',eks:'Antara lain pasien medical check up dan poli gigi.'},
-  {k:'tunda',kode:'MN2',nama:'Penundaan operasi elektif',pendek:'Penundaan operasi',g:'n',kel:'Wilayah manajerial',target:5,jenis:2,unit:'Instalasi Bedah Sentral',
+  {k:'tunda',kode:'M6',nama:'Penundaan operasi elektif',pendek:'Penundaan operasi',g:'n',kel:'Wilayah manajerial',target:5,jenis:2,unit:'Instalasi Bedah Sentral',
    num:'Pasien yang jadwal operasinya tertunda lebih dari 1 jam',den:'Pasien operasi elektif',eks:'Kecualikan penundaan karena indikasi medis. Makin kecil makin baik.'},
-  {k:'komplain',kode:'MN3',nama:'Kecepatan waktu tanggap komplain',pendek:'Tanggap komplain',g:'n',kel:'Wilayah manajerial',target:80,jenis:1,unit:'Unit Informasi dan Pengaduan',
+  {k:'visite',kode:'M7',p10:'M6',nama:'Kepatuhan waktu visite dokter',pendek:'Visite dokter',g:'m',kel:'Ketepatan waktu klinis',target:80,jenis:1,unit:'Kepala ruangan rawat inap',
+   num:'Pasien yang divisite dokter pukul 06.00–14.00',den:'Pasien yang diobservasi',eks:'Kecualikan pasien yang masuk hari itu dan pasien konsul.'},
+  {k:'lab',kode:'M8',p10:'M7',nama:'Pelaporan hasil kritis laboratorium',pendek:'Hasil kritis lab',g:'m',kel:'Ketepatan waktu klinis',target:100,jenis:1,aman:true,unit:'Instalasi Laboratorium',
+   num:'Hasil kritis yang dilaporkan ≤ 30 menit',den:'Hasil kritis yang diobservasi',eks:'Tidak ada pengecualian yang disebut di modul.'},
+  {k:'fornas',kode:'M9',p10:'M8',nama:'Kepatuhan penggunaan Formularium Nasional',pendek:'Formularium Nasional',g:'m',kel:'Kepatuhan standar klinis',target:80,jenis:1,unit:'Instalasi Farmasi',
+   num:'R/ yang sesuai Formularium Nasional',den:'R/ dalam lembar resep yang diobservasi',eks:'Kecualikan obat non-Fornas yang disetujui Komite Medik dan direktur, serta pengganti saat stok kosong.'},
+  {k:'cp',kode:'M10',p10:'M9',nama:'Kepatuhan terhadap clinical pathway',pendek:'Clinical pathway',g:'m',kel:'Kepatuhan standar klinis',target:80,jenis:1,unit:'Komite Medik',
+   num:'Pelayanan PPA yang sesuai clinical pathway',den:'Seluruh pelayanan PPA pada clinical pathway yang diobservasi',eks:'Kecualikan pulang atas permintaan sendiri, pasien meninggal, dan variasi dengan alasan klinis.'},
+  {k:'jatuh',kode:'M11',p10:'M4',nama:'Kepatuhan upaya pencegahan risiko pasien jatuh',pendek:'Pencegahan jatuh',g:'m',kel:'Keselamatan pasien & PPI',target:100,jenis:1,aman:true,unit:'Kepala ruangan rawat inap',
+   num:'Pasien risiko tinggi jatuh yang mendapat ketiga upaya pencegahan',den:'Pasien rawat inap risiko tinggi jatuh yang diobservasi',eks:'Asesmen awal, asesmen ulang, dan intervensi harus lengkap ketiganya.'},
+  {k:'komplain',kode:'M12',nama:'Kecepatan waktu tanggap komplain',pendek:'Tanggap komplain',g:'n',kel:'Wilayah manajerial',target:80,jenis:1,unit:'Unit Informasi dan Pengaduan',
    num:'Komplain yang ditanggapi sesuai batas waktu grading',den:'Komplain yang disurvei',eks:'Batas waktu: merah 24 jam, kuning 3 hari, hijau 7 hari.'},
-  {k:'kepuasan',kode:'MN4',nama:'Kepuasan pasien (IKM)',pendek:'Kepuasan pasien',g:'n',kel:'Wilayah manajerial',target:76.61,jenis:1,unit:'Humas',indeks:true,
+  {k:'kepuasan',kode:'M13',nama:'Kepuasan pasien (IKM)',pendek:'Kepuasan pasien',g:'n',kel:'Wilayah manajerial',target:76.61,jenis:1,unit:'Humas',indeks:true,
    num:'Total nilai persepsi seluruh responden',den:'Total unsur yang terisi',eks:'Hasil bagi dikalikan 25. Dikumpulkan tiap semester (Juni dan Desember).'}
 ];
 
@@ -602,6 +625,7 @@ const CAKUPAN_PORTAL = {tahun:2026, bulan:9};
 const PANAH = [
   {d:'L1',k:'I2',utama:true,t:'Petugas yang terlatih menangani pasien dengan tepat, sehingga lama rawat menjadi wajar.'},
   {d:'L1',k:'I6',t:'Petugas gawat darurat dan rawat inap yang terlatih menolong lebih cepat, sehingga angka kematian dapat ditekan.'},
+  {d:'L5',k:'I6',t:'Jam pelatihan yang cukup menjaga keterampilan petugas gawat darurat, sehingga angka kematian dapat ditekan.'},
   {d:'L2',k:'I1',t:'Karyawan yang betah membuat petugas berpengalaman bertahan, sehingga tempat tidur dikelola lebih efisien.'},
   {d:'L2',k:'I4',t:'Jumlah petugas yang stabil mempercepat penyiapan tempat tidur, sehingga perputarannya terkendali.'},
   {d:'L3',k:'I3',t:'Rekam medis elektronik menunjukkan status tempat tidur saat itu juga, sehingga jeda kosong lebih pendek.'},
@@ -610,7 +634,9 @@ const PANAH = [
   {d:'I2',k:'C1',utama:true,t:'Pasien yang dirawat tepat dan pulang karena sembuh merasa puas.'},
   {d:'I3',k:'C2',t:'Tempat tidur yang cepat siap mengurangi antrean kamar, sehingga pasien tidak lama menunggu.'},
   {d:'I5',k:'C1',t:'Layanan yang aman membangun kepercayaan, sehingga kepuasan pasien naik.'},
-  {d:'C1',k:'K1',utama:true,t:'Pasien yang puas kembali berobat, sehingga pendapatan naik dan porsi biaya yang tertutup membesar.'},
+  {d:'C1',k:'K4',utama:true,t:'Pasien yang puas kembali berobat, sehingga pendapatan naik dan POBO membaik.'},
+  {d:'C1',k:'K1',t:'Pendapatan dari pasien yang kembali berobat menutup porsi belanja yang lebih besar.'},
+  {d:'C2',k:'K5',t:'Alur layanan yang tertib membuat berkas pasien cepat lengkap, sehingga klaim cepat diajukan dan piutang cepat tertagih.'},
   {d:'C2',k:'K3',t:'Layanan yang tepat waktu menarik lebih banyak kunjungan, sehingga pendapatan tumbuh.'},
   {d:'C3',k:'K2',t:'Keluhan yang cepat selesai mencegah pasien pindah ke RS lain, sehingga target pendapatan tercapai.'}
 ];
@@ -658,7 +684,13 @@ const INISIATIF_AWAL = [
   {id:'a8',tahun:2024,jenis:'kpi',ref:'L2',sebab:'Realisasi masih simulasi. Data karyawan keluar belum didapat.',bukti:'dugaan',aksi:'Catat alasan setiap karyawan keluar lewat wawancara, laporkan tiap tiga bulan',pj:'Subbag Administrasi dan Kepegawaian',waktu:'60 hari kerja',status:'Belum mulai',
    pustaka:'Pressley dkk. (2023): perawat bertahan bila puas dengan pekerjaannya dan berkomitmen pada organisasi',url:'https://doi.org/10.1002/nop2.1588'},
   {id:'a9',tahun:2024,jenis:'kpi',ref:'L3',sebab:'Penelitian di RSUD Rokan Hulu mencatat kekurangan anggaran, kebiasaan memakai cara lama, gangguan jaringan, dan keterbatasan perangkat sebagai kendala RME.',bukti:'dokumen',aksi:'Data unit yang belum memakai RME, lalu dampingi pengisian di unit itu',pj:'Rekam Medis, Tim IT',waktu:'90 hari kerja',status:'Belum mulai',
-   pustaka:'Afki dkk. (2026), Jurnal MARSI 10(1): implementasi RME di RSUD Rokan Hulu',url:'https://ejournal.urindo.ac.id/index.php/MARSI/article/view/8099'}
+   pustaka:'Afki dkk. (2026), Jurnal MARSI 10(1): implementasi RME di RSUD Rokan Hulu',url:'https://ejournal.urindo.ac.id/index.php/MARSI/article/view/8099'},
+  {id:'a10',tahun:2024,jenis:'kpi',ref:'K4',sebab:'Masih estimasi dari RBA. RBA mencatat tarif belum diperbarui dan pembayaran asuransi belum tepat waktu (hlm. 19).',bukti:'dokumen',aksi:'Minta laporan operasional 2024 untuk menghitung POBO resmi, lalu tinjau biaya obat dan jasa yang paling besar',pj:'Subbag Keuangan',waktu:'60 hari kerja',status:'Belum mulai',
+   pustaka:'RBA 2024 hlm. iii, 19, dan 24; rumus POBO di materi Pertemuan 3',url:''},
+  {id:'a11',tahun:2024,jenis:'kpi',ref:'K5',sebab:'Realisasi masih simulasi. RBA mencatat pengelolaan piutang belum optimal.',bukti:'dugaan',aksi:'Minta saldo piutang 2024 dan cek kelengkapan berkas sebelum klaim diajukan',pj:'Subbag Keuangan, Casemix',waktu:'20 hari kerja',status:'Belum mulai',
+   pustaka:'Contoh inisiatif klaim di Modul Pertemuan 6',url:''},
+  {id:'a12',tahun:2024,jenis:'kpi',ref:'L5',sebab:'Realisasi masih simulasi. Rekap diklat RS belum didapat.',bukti:'dugaan',aksi:'Catat jam pelatihan setiap karyawan, lalu dahulukan yang belum mencapai 20 jam',pj:'Seksi Pengembangan SDM',waktu:'90 hari kerja',status:'Belum mulai',
+   pustaka:'Modul Pertemuan 5: acuan 20 jam per karyawan per tahun',url:''}
 ];
 /* Inisiatif 2023, 2025, dan 2026. Fakta bulanan dihitung dari INM_PORTAL. */
 INISIATIF_AWAL.push(...(() => {
@@ -672,7 +704,7 @@ INISIATIF_AWAL.push(...(() => {
     pressley:['Pressley dkk. (2023): perawat bertahan bila puas dengan pekerjaannya dan berkomitmen pada organisasi','https://doi.org/10.1002/nop2.1588'],
     afki:['Afki dkk. (2026), Jurnal MARSI 10(1): implementasi RME di RSUD Rokan Hulu','https://ejournal.urindo.ac.id/index.php/MARSI/article/view/8099'],
     pmk:['PMK 30/2022: definisi dan target indikator', SUMBER.pmk30.url], inm:['Portal INM Kemenkes, data RSUD Rokan Hulu', SUMBER.inm.url],
-    rba:['RBA 2024 hlm. 11, 14, dan 19', SUMBER.rba.url], profil:['Buku Profil RSUD Tabel III.1', SUMBER.profil.url], modul:['Modul Pertemuan 6: contoh inisiatif pelatihan','']
+    rba:['RBA 2024 hlm. 11, 14, dan 19', SUMBER.rba.url], profil:['Buku Profil RSUD Tabel III.1', SUMBER.profil.url], modul:['Modul Pertemuan 6: contoh inisiatif pelatihan',''], modul5:['Modul Pertemuan 5: acuan 20 jam per karyawan per tahun',''], modul6:['Modul Pertemuan 6: contoh inisiatif klaim','']
   };
   const D = 'dokumen', G = 'dugaan', b = [];
   const t = (tahun, jenis, ref, bukti, sebab, aksi, pj, waktu, p) => b.push({id:`b${tahun % 100}-${ref}`, tahun, jenis, ref, sebab, bukti, aksi, pj, waktu, status:'Belum mulai', pustaka:P[p][0], url:P[p][1]});
@@ -699,6 +731,9 @@ INISIATIF_AWAL.push(...(() => {
       s('I2', `Minta data lama dirawat ${th}. Bila tetap di bawah 6 hari, audit pasien yang dirawat ulang`, 'Komite Medik, Rekam Medis', 'peiris');
       s('I4', `Minta data pasien keluar dan jumlah tempat tidur ${th}, lalu hitung ulang BTO`, 'Bidang Pelayanan, Rekam Medis', 'profil');
     }
+    s('K4', `Minta laporan operasional ${th} untuk menghitung POBO resmi, lalu tinjau biaya yang paling besar`, 'Subbag Keuangan', 'rba');
+    s('K5', `Minta saldo piutang ${th} dan cek kelengkapan berkas sebelum klaim diajukan`, 'Subbag Keuangan, Casemix', 'modul6');
+    s('L5', `Catat jam pelatihan setiap karyawan pada ${th}, lalu dahulukan yang belum mencapai 20 jam`, 'Seksi Pengembangan SDM', 'modul5');
     s('L1', `Minta rekap jam pelatihan ${th}. Bila di bawah 80%, jadwalkan pelatihan internal dan e-learning`, 'Seksi Pengembangan SDM', 'modul');
     s('L2', `Minta data karyawan keluar ${th}, lalu catat alasan keluar lewat wawancara`, 'Subbag Administrasi dan Kepegawaian', 'pressley');
     s('L3', `Data unit yang belum memakai RME pada ${th}, lalu dampingi pengisian di unit itu`, 'Rekam Medis, Tim IT', 'afki');
@@ -729,10 +764,17 @@ const SIMULASI = (() => {
     tambah('K2', th, {komp:{pendapatan:kini, target:Math.round(lalu * rasio)}, dasar:'Pendapatan naik 5,1% per tahun (RBA 2024 hlm. 23). Target dibuat 95,47% dari pendapatan tahun sebelumnya, sama seperti target 2024 terhadap realisasi 2023. RBA ' + th + ' belum tersedia.'});
     tambah('K3', th, {komp:{kini, lalu}, dasar:'Memakai asumsi pertumbuhan pasar 5,1% (RBA 2024 hlm. 23). Targetnya juga 5,1%, jadi capaiannya pasti 100% dan tidak boleh dibaca sebagai prestasi.'});
   }
+  /* POBO mengikuti CRR, dengan perbandingan biaya operasional terhadap total belanja seperti RBA 2024 */
+  for (const [th, crr] of [[2023, 44.4], [2025, cari('K1')[2025]], [2026, cari('K1')[2026]]]) {
+    const c = typeof crr === 'number' ? crr : isi.find(q => q.k === 'K1' && q.th === th).v;
+    tambah('K4', th, {v:r2(c * 52.07 / 51), dasar:`CRR ${th} (${id(c)}%) dikali 52,07 ÷ 51, yaitu perbandingan POBO dan CRR pada estimasi 2024. Belanja modal ${th} tidak diketahui.`});
+  }
+  for (const th of [2023, 2025, 2026]) tambah('K5', th, {v:66, dasar:'Angka simulasi 2024 dipakai ulang (data latihan RSUD “X”, Modul Pertemuan 6). Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya.'});
   /* 3. SDM dan RME: tidak ada data asli untuk tahun mana pun, jadi angka 2024 dipakai ulang */
   for (const th of [2023, 2025, 2026]) {
     tambah('L1', th, {v:52.3, dasar:'Angka simulasi 2024 dipakai ulang (data latihan RSUD “X”, Modul Pertemuan 5). Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya.'});
     tambah('L2', th, {v:12.1, dasar:'Angka simulasi 2024 dipakai ulang (data latihan RSUD “X”, Modul Pertemuan 5). Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya.'});
+    tambah('L5', th, {v:14, dasar:'Angka simulasi 2024 dipakai ulang (data latihan RSUD “X”, Modul Pertemuan 5). Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya.'});
     tambah('L3', th, {v:90, dasar:'Angka asumsi kelompok untuk 2024 dipakai ulang. Sengaja tidak diubah antartahun karena tidak ada dasar untuk membuat trennya.'});
   }
   return isi.filter(q => { const n = cari(q.k); if (n[q.th]) return false; n[q.th] = {...(q.komp ? {komp:q.komp} : {v:q.v}), a:'simulasi', c:q.dasar}; return true; });
@@ -1091,7 +1133,7 @@ async function muatRiwayat() {
 const daftarRiwayat = () => bersama() ? AWAN.riwayat : [...S.riwayat].reverse();
 const tahunData = (jenis, kunci, q) => jenis === 'kpi' ? +kunci.split('|')[1] : jenis === 'inm' ? +kunci.split('-')[0] : ((q && !q.hapus && q) || INISIATIF_AWAL.find(a => a.id === kunci) || {}).tahun;
 function namaData(jenis, kunci, q) {
-  if (jenis === 'kpi') { const k = KPI.find(x => x.id === kunci.split('|')[0]); return {kode:k ? k.id : '', nama:k ? k.nama : kunci, macam:'KPI BSC', rute:k ? PERSPEKTIF[k.p].rute : 'ringkasan'}; }
+  if (jenis === 'kpi') { const k = KPI.find(x => x.id === kunci.split('|')[0]); return {kode:k ? k.kode : '', nama:k ? k.nama : kunci, macam:'KPI BSC', rute:k ? PERSPEKTIF[k.p].rute : 'ringkasan'}; }
   if (jenis === 'inm') return {kode:'INM', nama:`Laporan ${BULAN[kunci.split('-')[1] - 1] || kunci}`, macam:'INM', rute:'pelaporan'};
   const a = (q && !q.hapus && q) || INISIATIF_AWAL.find(x => x.id === kunci), i = a && (a.jenis === 'inm' ? INM.find(x => x.k === a.ref) : KPI.find(x => x.id === a.ref));
   return {kode:i ? i.kode || i.id : '', nama:i ? i.nama : 'Inisiatif', macam:'Inisiatif', rute:'inisiatif'};
@@ -1151,9 +1193,16 @@ const satuanKpi = k => k.satuan === 'indeks' ? '' : k.satuan;
 const setahun = () => PERIODE.find(p => p.id === 'th').b;
 const urutKpi = d => [...d].sort((a, b) => (a.n.a === 'simulasi') - (b.n.a === 'simulasi') || (b.w === 'merah') - (a.w === 'merah') || a.cap - b.cap);
 
+/* Keterangan yang menyertai warna: posisi terhadap rentang ideal, atau hijau yang belum mencapai target */
+const posisiRentang = (t, v) => v < t[0] ? 'Di bawah rentang ideal' : v > t[1] ? 'Di atas rentang ideal' : 'Di dalam rentang ideal';
+const ketTarget = (jenis, t, v, w, ok) => ok == null ? '' : jenis === 3 ? posisiRentang(t, bulat(v, 2)) : !ok && w === 'hijau' ? 'Belum memenuhi target' : '';
+const ketKpi = x => x.n && x.t ? ketTarget(x.t.jenis, x.t.v, x.n.v, x.w, x.ok) : '';
+const teksWarna = (w, ok) => w === 'hijau' && ok === false ? 'Hijau, belum memenuhi target' : `${NAMA_W[w]}, ${ARTI_W[w].toLowerCase()}`;
+const BEDA_WARNA = 'Warna menunjukkan seberapa dekat realisasi dengan target (hijau mulai 95%). Kolom “Memenuhi target” menunjukkan apakah targetnya sudah tercapai. KPI bertarget rentang, misalnya BOR 60–85%, dihitung turun bila berada di bawah atau di atas rentangnya.';
+
 function tabelKpi(h) {
   return `<table class="padat" style="min-width:900px"><thead><tr><th scope="col" style="width:27%">KPI</th><th scope="col">Polaritas</th><th scope="col">Target</th><th scope="col">Realisasi</th><th scope="col" class="angka">Capaian</th><th scope="col">Warna</th><th scope="col">Memenuhi target</th></tr></thead><tbody>
-  ${Object.entries(PERSPEKTIF).map(([p, d]) => `<tr class="kelompok"><th scope="rowgroup" colspan="7">${d.nama}, nilai ${h.p[p] == null ? '–' : f1(h.p[p])}</th></tr>${h.kpi.filter(x => x.k.p === p).map(x => `<tr><td><button class="buka" data-aksi="kpi" data-id="${x.k.id}">${kn(x.k.id, x.k.nama)}</button></td><td>${ARAH[x.t ? x.t.jenis : x.k.jenis]}</td><td>${esc(teksTarget(x.t, x.k.satuan))}</td><td><span class="tebal">${x.n ? esc(denganSatuan(x.n.v, satuanKpi(x.k))) : '–'}</span> ${x.n ? lencanaAsal(x.n.a) : x.sembunyi ? '<span class="kecil redup">Simulasi disembunyikan</span>' : ''}</td><td class="angka tebal">${x.cap == null ? '–' : f1(x.cap) + '%'}</td><td>${status(x.w)}</td><td>${x.ok == null ? '–' : x.ok ? 'Ya' : '<b>Tidak</b>'}</td></tr>`).join('')}`).join('')}
+  ${Object.entries(PERSPEKTIF).map(([p, d]) => `<tr class="kelompok"><th scope="rowgroup" colspan="7">${d.nama}, nilai ${h.p[p] == null ? '–' : f1(h.p[p])}</th></tr>${h.kpi.filter(x => x.k.p === p).map(x => `<tr><td><button class="buka" data-aksi="kpi" data-id="${x.k.id}">${kn(x.k.kode, x.k.nama)}</button></td><td>${ARAH[x.t ? x.t.jenis : x.k.jenis]}</td><td>${esc(teksTarget(x.t, x.k.satuan))}</td><td><span class="tebal">${x.n ? esc(denganSatuan(x.n.v, satuanKpi(x.k))) : '–'}</span> ${x.n ? lencanaAsal(x.n.a) : x.sembunyi ? '<span class="kecil redup">Simulasi disembunyikan</span>' : ''}</td><td class="angka tebal">${x.cap == null ? '–' : f1(x.cap) + '%'}</td><td>${status(x.w)}</td><td>${x.ok == null ? '–' : x.ok ? 'Ya' : '<b>Tidak</b>'}${x.t && x.t.jenis === 3 && ketKpi(x) ? `<div class="kecil ${x.ok ? 'redup' : 'luar'}">${ketKpi(x)}</div>` : ''}</td></tr>`).join('')}`).join('')}
   </tbody></table>`;
 }
 function tafsirBsc(h, th) {
@@ -1166,17 +1215,18 @@ function tafsirBsc(h, th) {
   if (merah && warna(h.total) !== 'merah' && h.total != null) t += `<p>Nilai rata-rata ${f1(h.total)} tidak berarti semuanya baik, karena masih ada ${merah} KPI merah.</p>`;
   return t;
 }
-const batangKpi = h => daftarBatang(h.kpi.map(x => ({n:`${x.k.id} ${x.k.pendek}`, c:x.cap, w:x.w, tip:x.n ? `${x.k.nama}\nRealisasi ${denganSatuan(x.n.v, satuanKpi(x.k))} (${ASAL[x.n.a].nama})\nTarget ${teksTarget(x.t, x.k.satuan)}\nCapaian ${f1(x.cap)}% (${NAMA_W[x.w]})` : 'Belum ada data'})), 1);
+const batangKpi = h => daftarBatang(h.kpi.map(x => ({n:`${x.k.kode} ${x.k.pendek}`, c:x.cap, w:x.w, tip:x.n ? `${x.k.nama}\nRealisasi ${denganSatuan(x.n.v, satuanKpi(x.k))} (${ASAL[x.n.a].nama})\nTarget ${teksTarget(x.t, x.k.satuan)}\nCapaian ${f1(x.cap)}% (${NAMA_W[x.w]})` : 'Belum ada data'})), 1);
 
 function hSemua() {
   const h = skorBsc();
-  return `${kepala('Semua KPI, 16 indikator', 'Seluruh KPI dari empat perspektif dalam satu tabel. Polaritas menentukan rumus capaiannya.')}
+  return `${kepala(`Semua KPI, ${KPI.length} indikator`, 'Seluruh KPI dari empat perspektif dalam satu tabel. Polaritas menentukan rumus capaiannya.')}
   ${panelSimulasi()}
   <section class="tafsir" aria-label="Tafsiran">${tafsirBsc(h, S.tahun)}</section>
   ${setelanBsc(true)}
   <section class="lembar"><header><h2>Tabel capaian ${S.tahun}</h2><span class="redup kecil">Pilih nama KPI untuk melihat rumus dan sumbernya</span></header><div class="badan rapat gulir">${tabelKpi(h)}</div></section>
+  <p class="redup kecil" style="max-width:88ch">${BEDA_WARNA}</p>
   <section class="lembar"><header><h2>Capaian terhadap target, ${S.tahun}</h2><span class="redup kecil">Garis putus-putus: batas kuning 85% dan hijau 95%. Maksimal 120%.</span></header><div class="badan">${batangKpi(h)}</div></section>
-  <p class="redup kecil" style="max-width:88ch">Ingin mencoba angka lain? Pakai <a href="#/kalkulator">Kalkulator KPI</a>. Hasilnya tidak mengubah data.</p>`;
+  <p class="redup kecil" style="max-width:88ch">Ingin mencoba angka lain? Pakai <a href="#/uji">Uji data</a> atau <a href="#/kalkulator">Kalkulator KPI</a>. Hasilnya tidak mengubah data.</p>`;
 }
 
 /* ---------- Perbandingan tahun ---------- */
@@ -1192,8 +1242,8 @@ function arahKpi(k) {
 /* Bulan terakhir yang sudah ada data INM-nya pada tahun itu */
 const bulanAkhir = th => { let n = 0; for (let b = 1; b <= 12; b++) if (adaDataBulan(th, b)) n = b; return n; };
 function kalimatSetara() {
-  const kurang = TAHUN.map(t => [t, 16 - skorBsc(t, false).kpi.filter(x => x.dihitung).length]).filter(q => q[1] > 0), akhir = TAHUN.map(t => [t, bulanAkhir(t)]).filter(q => q[1] && q[1] < 12);
-  const t = []; if (kurang.length) t.push(`KPI yang belum punya data asli: ${daftarKata(kurang.map(([th, n]) => `${n} dari 16 pada ${th}`))}${S.set.simulasi ? '. Selisihnya diisi simulasi' : ''}.`);
+  const kurang = TAHUN.map(t => [t, KPI.length - skorBsc(t, false).kpi.filter(x => x.dihitung).length]).filter(q => q[1] > 0), akhir = TAHUN.map(t => [t, bulanAkhir(t)]).filter(q => q[1] && q[1] < 12);
+  const t = []; if (kurang.length) t.push(`KPI yang belum punya data asli: ${daftarKata(kurang.map(([th, n]) => `${n} dari ${KPI.length} pada ${th}`))}${S.set.simulasi ? '. Selisihnya diisi simulasi' : ''}.`);
   akhir.forEach(([th, b]) => t.push(`Data INM ${th} baru sampai ${BULAN[b - 1]}.`));
   return t.length ? `<b>Tahun-tahun ini tidak setara.</b> ${t.join(' ')} Perhatikan jumlah simulasi di bawah setiap nilai sebelum menyimpulkan.` : 'Semua tahun sudah punya data asli dan lengkap.';
 }
@@ -1208,7 +1258,7 @@ function hBanding() {
   <div class="pesan peringatan"><p>${kalimatSetara()}</p>${adaSim ? `<p>${saklarSim()}</p>` : ''}</div>
   <section class="lembar"><header><h2>Nilai tiap perspektif</h2></header><div class="badan rapat gulir"><table class="padat" style="min-width:820px"><thead><tr><th scope="col" style="width:22%">Perspektif</th>${TAHUN.map(t => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${Object.entries(PERSPEKTIF).map(([p, d]) => `<tr><td><a class="tebal" style="color:inherit" href="#/${d.rute}">${d.nama}</a></td>${sk.map(h => sel(h, p)).join('')}</tr>`).join('')}<tr class="total"><td class="tebal">Nilai rata-rata</td>${sk.map(h => sel(h, '')).join('')}</tr></tbody></table></div></section>
   <section class="lembar"><header><h2>Grafik ${esc(nama.charAt(0).toLowerCase() + nama.slice(1))}</h2><label class="saklar">Tampilkan <select data-aksi-ubah="banding">${pilihan([['total', 'Nilai rata-rata'], ...Object.entries(PERSPEKTIF).map(([p, d]) => [p, d.nama])], bandingKini)}</select></label></header><div class="badan">${wadahGrafik({judul:nama, ...g, garis:[{v:95, l:'Batas hijau 95'}, {v:85, l:'Batas kuning 85'}], tinggi:260, tengah:true})}${g.sim.some(Boolean) ? '<p class="redup kecil" style="padding-top:8px">Titik kosong dan garis putus-putus: lebih dari separuh KPI-nya simulasi.</p>' : ''}</div></section>
-  <section class="lembar"><header><div><h2>KPI dari tahun ke tahun</h2><p class="redup kecil">Angka atas adalah realisasi, angka bawah capaian terhadap target tahun itu. Arah dihitung dari capaian, tanpa data simulasi.</p></div></header><div class="badan rapat gulir"><table class="padat" style="min-width:980px"><thead><tr><th scope="col" style="width:22%">KPI</th>${TAHUN.map(t => `<th scope="col">${t}</th>`).join('')}<th scope="col">Arah terakhir</th></tr></thead><tbody>${KPI.map(k => `<tr><td>${kn(k.id, k.pendek)}</td>${TAHUN.map((t, i) => { const x = sk[i].kpi.find(q => q.k.id === k.id); return `<td>${x.n ? `<div class="tebal">${esc(denganSatuan(x.n.v, satuanKpi(k)))}</div><div class="cap-thn">${ikon(x.w)}${f1(x.cap)}%</div>${x.n.a !== 'asli' ? lencanaAsal(x.n.a) : ''}` : `<span class="redup">${x.sembunyi ? 'Disembunyikan' : '–'}</span>`}</td>`; }).join('')}<td>${arahKpi(k)}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="lembar"><header><div><h2>KPI dari tahun ke tahun</h2><p class="redup kecil">Angka atas adalah realisasi, angka bawah capaian terhadap target tahun itu. Arah dihitung dari capaian, tanpa data simulasi.</p></div></header><div class="badan rapat gulir"><table class="padat" style="min-width:980px"><thead><tr><th scope="col" style="width:22%">KPI</th>${TAHUN.map(t => `<th scope="col">${t}</th>`).join('')}<th scope="col">Arah terakhir</th></tr></thead><tbody>${KPI.map(k => `<tr><td>${kn(k.kode, k.pendek)}</td>${TAHUN.map((t, i) => { const x = sk[i].kpi.find(q => q.k.id === k.id); return `<td>${x.n ? `<div class="tebal">${esc(denganSatuan(x.n.v, satuanKpi(k)))}</div><div class="cap-thn">${ikon(x.w)}${f1(x.cap)}%</div>${x.n.a !== 'asli' ? lencanaAsal(x.n.a) : ''}` : `<span class="redup">${x.sembunyi ? 'Disembunyikan' : '–'}</span>`}</td>`; }).join('')}<td>${arahKpi(k)}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="lembar"><header><div><h2>INM dari tahun ke tahun</h2><p class="redup kecil">Angka atas adalah capaian rata-rata, angka bawah pencapaian terhadap target PMK 30/2022.</p></div><a class="tb" href="#/tren">Lihat tren bulanan</a></header><div class="badan rapat gulir"><table class="padat" style="min-width:820px"><thead><tr><th scope="col" style="width:30%">Indikator</th>${TAHUN.map(t => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${INM.map(i => `<tr><td>${kn(i.kode, i.pendek)}</td>${TAHUN.map(t => { const x = hasilInm(i, t, setahun()); return `<td>${x.g ? `<div class="tebal">${fmt(x.g.v, 2)}${i.indeks ? '' : '%'}${x.g.j.some(j => !/persis/.test(j)) ? '<span title="Ada isian portal yang janggal">*</span>' : ''}</div><div class="cap-thn">${ikon(x.w)}${fmt(x.cap, 2)}%</div>` : '<span class="redup">–</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></section>
   <p class="redup kecil" style="max-width:88ch">Tanda * berarti ada isian portal yang janggal pada tahun itu, misalnya penundaan operasi 100% pada Januari 2023 dan APD 0% pada Februari 2025. Angkanya tetap dihitung. Target pertumbuhan pendapatan 2023 adalah 8%, tahun lainnya 5,1%.</p>`;
 }
@@ -1217,15 +1267,15 @@ function hBanding() {
 function hLaporan() {
   const h = skorBsc(), tanpa = skorBsc(S.tahun, false), th = S.tahun, inm = INM.map(i => hasilInm(i, th, setahun())), ada = inm.filter(x => x.cap != null), pri = urutPrioritas(inm), penuhi = ada.filter(x => x.ok).length;
   const aksi = daftarInisiatif().filter(a => a.tahun === th), nSim = h.kpi.filter(x => x.n && x.n.a === 'simulasi'), nEst = h.kpi.filter(x => x.n && x.n.a === 'estimasi'), sembunyi = h.kpi.filter(x => x.sembunyi);
-  const sasar = a => a.jenis === 'inm' ? (i => [i.kode, i.nama, hasilInm(i, th, setahun()).w, ''])(INM.find(i => i.k === a.ref)) : (x => [x.k.id, x.k.nama, x.w, x.n ? x.n.a : ''])(h.kpi.find(x => x.k.id === a.ref));
+  const sasar = a => a.jenis === 'inm' ? (i => [i.kode, i.nama, hasilInm(i, th, setahun()).w, ''])(INM.find(i => i.k === a.ref)) : (x => [x.k.kode, x.k.nama, x.w, x.n ? x.n.a : ''])(h.kpi.find(x => x.k.id === a.ref));
   const urutAksi = aksi.map(a => ({a, s:sasar(a)})).filter(q => q.s[2] !== 'kosong').sort((x, y) => (x.s[3] === 'simulasi') - (y.s[3] === 'simulasi') || (y.s[2] === 'merah') - (x.s[2] === 'merah'));
   return `<div class="kepala"><h1>Laporan kinerja RSUD Rokan Hulu ${th}</h1><p>Balanced Scorecard dan Indikator Nasional Mutu. Disusun ${TIM.kelompok}, ${TIM.kuliah}, ${TIM.prodi}.</p></div>
   <div class="baris-tb"><button class="tb utama" data-aksi="cetak">Cetak atau simpan PDF</button>${nSim.length || sembunyi.length ? saklarSim() : ''}</div>
-  <div class="pesan${nSim.length > 8 ? ' peringatan' : ''}"><p><b>Status data.</b> ${nSim.length ? `${nSim.length} dari 16 KPI memakai angka simulasi: ${esc(daftarKata(nSim.map(x => x.k.pendek)))}. Angka itu untuk pembelajaran dan bukan kinerja RSUD yang sebenarnya.` : sembunyi.length ? `${sembunyi.length} KPI tidak ditampilkan karena belum punya data asli.` : 'Tidak ada angka simulasi.'}${nEst.length ? ` ${esc(daftarKata(nEst.map(x => x.k.pendek)))} berupa estimasi dari dokumen.` : ''} Data INM berasal dari portal Kemenkes${semuaUbahan().some(([j, k]) => j === 'inm' && k.startsWith(th + '-')) ? ' dan isian pengguna' : ''}${bulanAkhir(th) && bulanAkhir(th) < 12 ? `, baru sampai ${BULAN[bulanAkhir(th) - 1]} ${th}` : ''}.</p></div>
+  <div class="pesan${nSim.length > KPI.length / 2 ? ' peringatan' : ''}"><p><b>Status data.</b> ${nSim.length ? `${nSim.length} dari ${KPI.length} KPI memakai angka simulasi: ${esc(daftarKata(nSim.map(x => x.k.pendek)))}. Angka itu untuk pembelajaran dan bukan kinerja RSUD yang sebenarnya.` : sembunyi.length ? `${sembunyi.length} KPI tidak ditampilkan karena belum punya data asli.` : 'Tidak ada angka simulasi.'}${nEst.length ? ` ${esc(daftarKata(nEst.map(x => x.k.pendek)))} berupa estimasi dari dokumen.` : ''} Data INM berasal dari portal Kemenkes${semuaUbahan().some(([j, k]) => j === 'inm' && k.startsWith(th + '-')) ? ' dan isian pengguna' : ''}${bulanAkhir(th) && bulanAkhir(th) < 12 ? `, baru sampai ${BULAN[bulanAkhir(th) - 1]} ${th}` : ''}.</p></div>
   <section class="lembar"><header><h2>1. Nilai Balanced Scorecard</h2></header><div class="badan rapat gulir"><table class="padat" style="min-width:640px"><thead><tr><th scope="col">Perspektif</th><th scope="col" class="angka">Nilai</th><th scope="col">Predikat</th>${nSim.length ? '<th scope="col" class="angka">Tanpa simulasi</th>' : ''}<th scope="col" style="width:44%">Catatan</th></tr></thead><tbody>${Object.entries(PERSPEKTIF).map(([p, d]) => `<tr><td class="tebal">${d.nama}</td><td class="angka tebal">${h.p[p] == null ? '–' : f1(h.p[p])}</td><td>${status(warna(h.p[p]), ARTI_W[warna(h.p[p])])}</td>${nSim.length ? `<td class="angka">${tanpa.p[p] == null ? '–' : f1(tanpa.p[p])}</td>` : ''}<td class="kecil">${esc(catatanPerspektif(p, h))}</td></tr>`).join('')}
     <tr class="total"><td class="tebal">Nilai rata-rata</td><td class="angka tebal">${h.total == null ? '–' : f1(h.total)}</td><td>${h.lengkap ? status(warna(h.total), ARTI_W[warna(h.total)]) : status('kosong', 'Belum lengkap')}</td>${nSim.length ? `<td class="angka">${tanpa.total == null ? '–' : f1(tanpa.total)}</td>` : ''}<td class="kecil">${nSim.length && !tanpa.lengkap ? 'Nilai tanpa simulasi belum mewakili keempat perspektif.' : 'Bobot keempat perspektif sama.'}</td></tr></tbody></table></div></section>
   <section class="tafsir" aria-label="Tafsiran BSC">${tafsirBsc(h, th)}</section>
-  <section class="lembar"><header><h2>2. Tabel capaian 16 KPI</h2></header><div class="badan rapat gulir">${tabelKpi(h)}</div></section>
+  <section class="lembar"><header><h2>2. Tabel capaian ${KPI.length} KPI</h2></header><div class="badan rapat gulir">${tabelKpi(h)}</div></section>
   <section class="lembar"><header><h2>3. Indikator Nasional Mutu</h2><span class="redup kecil">Rata-rata setahun, target PMK 30/2022</span></header><div class="badan rapat gulir"><table class="padat" style="min-width:760px"><thead><tr><th scope="col" style="width:38%">Indikator</th><th scope="col" class="angka">Capaian</th><th scope="col" class="angka">Target</th><th scope="col" class="angka">Pencapaian</th><th scope="col">Standar</th><th scope="col">Warna</th></tr></thead><tbody>${inm.map((x, n) => { const i = x.ind, s = i.indeks ? '' : '%'; return `${n === 0 || inm[n - 1].ind.g !== i.g ? `<tr class="kelompok"><th scope="rowgroup" colspan="6">${i.g === 'm' ? 'Wilayah medis' : 'Wilayah manajerial'}</th></tr>` : ''}<tr><td>${kn(i.kode, i.nama)}</td><td class="angka tebal">${x.g ? fmt(x.g.v, 2, true) + s : '–'}</td><td class="angka">${i.jenis === 2 ? '≤' : i.target === 100 ? '' : '≥'} ${fmt(i.target, 2)}${s}</td><td class="angka tebal">${x.cap == null ? '–' : fmt(x.cap, 2, true) + '%'}</td><td>${x.ok == null ? '–' : x.ok ? 'Ya' : '<b>Tidak</b>'}</td><td>${status(x.w)}</td></tr>`; }).join('')}</tbody></table></div></section>
   ${ada.length ? `<section class="tafsir" aria-label="Tafsiran INM">${tafsirInm(inm, ada, pri, penuhi, bulat(rata(ada.map(x => x.cap)), 2), `tahun ${th}`)}</section>` : ''}
   <section class="lembar"><header><h2>4. Inisiatif perbaikan</h2></header><div class="badan rapat gulir">${urutAksi.length ? `<table class="padat" style="min-width:900px"><thead><tr><th scope="col" style="width:21%">Indikator</th><th scope="col" style="width:25%">Penyebab</th><th scope="col">Inisiatif</th><th scope="col" style="width:15%">Penanggung jawab</th><th scope="col" style="width:11%">Waktu dan status</th></tr></thead><tbody>${urutAksi.map(({a, s}) => `<tr><td>${kn(s[0], s[1])}<div class="menjorok" style="margin-top:4px">${status(s[2])}${s[3] && s[3] !== 'asli' ? ' ' + lencanaAsal(s[3]) : ''}</div></td><td class="kecil">${esc(a.sebab)}<div class="redup">${a.bukti === 'dokumen' ? 'Tercatat di dokumen' : 'Masih dugaan'}</div></td><td>${esc(a.aksi)}</td><td>${esc(a.pj)}</td><td>${esc(a.waktu)}<div class="kecil redup">${esc(a.status)}</div></td></tr>`).join('')}</tbody></table>` : '<p style="padding:0 22px 20px">Belum ada inisiatif untuk tahun ini.</p>'}</div></section>
@@ -1237,9 +1287,9 @@ const ANGKA_K = x => fmt(x, 4);
 const TULIS_RUMUS = {
   K1:c => `${ANGKA_K(c.pendapatan)} ÷ ${ANGKA_K(c.belanja)} × 100%`, K2:c => `${ANGKA_K(c.pendapatan)} ÷ ${ANGKA_K(c.target)} × 100%`, K3:c => `(${ANGKA_K(c.kini)} − ${ANGKA_K(c.lalu)}) ÷ ${ANGKA_K(c.lalu)} × 100%`,
   I1:c => `${ANGKA_K(c.hp)} ÷ (${ANGKA_K(c.tt)} × ${ANGKA_K(c.hari)}) × 100%`, I2:c => `${ANGKA_K(c.lama)} ÷ ${ANGKA_K(c.keluar)}`, I3:c => `((${ANGKA_K(c.tt)} × ${ANGKA_K(c.hari)}) − ${ANGKA_K(c.hp)}) ÷ ${ANGKA_K(c.keluar)}`, I4:c => `${ANGKA_K(c.keluar)} ÷ ${ANGKA_K(c.tt)}`,
-  I5:c => `${ANGKA_K(c.mati)} ÷ ${ANGKA_K(c.keluar)} × 1.000`, I6:c => `${ANGKA_K(c.mati)} ÷ ${ANGKA_K(c.keluar)} × 1.000`, L1:c => `${ANGKA_K(c.latih)} ÷ ${ANGKA_K(c.total)} × 100%`, L2:c => `${ANGKA_K(c.keluar)} ÷ ((${ANGKA_K(c.awal)} + ${ANGKA_K(c.akhir)}) ÷ 2) × 100%`, L3:c => `${ANGKA_K(c.rme)} ÷ ${ANGKA_K(c.unit)} × 100%`
+  I5:c => `${ANGKA_K(c.mati)} ÷ ${ANGKA_K(c.keluar)} × 1.000`, I6:c => `${ANGKA_K(c.mati)} ÷ ${ANGKA_K(c.keluar)} × 1.000`, L1:c => `${ANGKA_K(c.latih)} ÷ ${ANGKA_K(c.total)} × 100%`, L2:c => `${ANGKA_K(c.keluar)} ÷ ((${ANGKA_K(c.awal)} + ${ANGKA_K(c.akhir)}) ÷ 2) × 100%`, L3:c => `${ANGKA_K(c.rme)} ÷ ${ANGKA_K(c.unit)} × 100%`, K4:c => `${ANGKA_K(c.pendapatan)} ÷ ${ANGKA_K(c.biaya)} × 100%`, K5:c => `${ANGKA_K(c.piutang)} ÷ ${ANGKA_K(c.pendapatan)} × 360`, L5:c => `${ANGKA_K(c.jam)} ÷ ${ANGKA_K(c.total)}`
 };
-let kalk = {pilih:'K1', isi:{}};
+let kalk = {pilih:'K4', isi:{}};
 /* Menyatukan KPI BSC, INM, dan KPI buatan sendiri dalam satu bentuk */
 function soalKalk(id = kalk.pilih) {
   if (id === 'lain') return {id, nama:'KPI lain', rumus:'Isi realisasinya langsung', komp:[], satuan:'', d:1, bebas:true};
@@ -1247,7 +1297,7 @@ function soalKalk(id = kalk.pilih) {
   if (i) return i.indeks ? {id, inm:i, nama:i.nama, kode:i.kode, rumus:'Rata-rata nilai 9 unsur (skala 1–4) × 25', komp:[['rata', 'Rata-rata nilai 9 unsur, skala 1–4']], hitung:c => c.rata * 25, tulis:c => `${ANGKA_K(c.rata)} × 25`, satuan:'', d:2, t:{v:i.target, jenis:1, s:'PMK 30/2022'}, batas:[['rata', 1, 4, 'Nilai unsur harus antara 1 dan 4.']]}
     : {id, inm:i, nama:i.nama, kode:i.kode, rumus:'Pembilang ÷ penyebut × 100%', komp:[['n', `Pembilang: ${kecil(i.num)}`], ['d', `Penyebut: ${kecil(i.den)}`]], hitung:c => c.n / c.d * 100, tulis:c => `${ANGKA_K(c.n)} ÷ ${ANGKA_K(c.d)} × 100%`, satuan:'%', d:2, t:{v:i.target, jenis:i.jenis, s:'PMK 30/2022'}, bagian:['n', 'd']};
   const k = KPI.find(q => q.id === id), t = targetKpi(k, S.tahun);
-  return {id, nama:k.nama, kode:k.id, rumus:k.rumus, komp:k.komp, hitung:k.hitung, tulis:TULIS_RUMUS[id], satuan:k.satuan, d:1, t, bagian:id === 'L1' ? ['latih', 'total'] : id === 'L3' ? ['rme', 'unit'] : null, minus:id === 'K3'};
+  return {id, nama:k.nama, kode:k.kode, rumus:k.rumus, komp:k.komp, hitung:k.hitung, tulis:TULIS_RUMUS[id], satuan:k.satuan, d:1, t, bagian:id === 'L1' ? ['latih', 'total'] : id === 'L3' ? ['rme', 'unit'] : null, minus:id === 'K3'};
 }
 const angkaIsi = k => { const x = kalk.isi[k]; return x == null || String(x).trim() === '' ? null : Number(x); };
 function hasilKalk() {
@@ -1271,7 +1321,7 @@ function hasilKalk() {
   langkah.push([`Pakai rumus “${ARAH[jenis].toLowerCase()}”`, di ? `${r} ada di dalam rentang ${a(tb)}–${a(ta)}, jadi <b>100%</b>` : `${jenis === 3 ? `${r} ${j === 1 ? 'di bawah' : 'di atas'} rentang ${a(tb)}–${a(ta)}. ` : ''}${j === 1 ? `${r} ÷ ${a(t)} × 100%` : `100% − ((${r} − ${a(t)}) ÷ ${a(t)} × 100%)`} = <b>${ps(mentah)}</b>`]);
   langkah.push(['Batasi 0–120%', mentah > 120 ? `${ps(mentah)} dibatasi menjadi <b>120%</b>` : mentah < 0 ? `${ps(mentah)} dibatasi menjadi <b>0%</b>` : `${ps(mentah)} masih di dalam batas`]);
   langkah.push(['Beri warna', `${ps(cap)} ${cap >= 95 ? '≥ 95%' : cap >= 85 ? 'berada di 85% sampai < 95%' : '< 85%'}, jadi <b>${NAMA_W[w].toLowerCase()}</b>`]);
-  return `<div class="hasil-kalk"><span class="angka-besar">${ps(cap)}</span>${status(w, `${NAMA_W[w]}, ${ARTI_W[w].toLowerCase()}`)}<span class="redup">${istilah} terhadap target. ${ok ? 'Memenuhi target.' : 'Belum memenuhi target.'}</span></div>
+  return `<div class="hasil-kalk"><span class="angka-besar">${ps(cap)}</span>${status(w, teksWarna(w, ok))}<span class="redup">${istilah} terhadap target. ${jenis === 3 ? posisiRentang(target, bulat(v, 2)) + '. ' : ''}${ok ? 'Memenuhi target.' : 'Belum memenuhi target.'}</span></div>
   <ol class="langkah">${langkah.map(([l, i]) => `<li><b>${l}</b><div>${i}</div></li>`).join('')}</ol>`;
 }
 function hKalkulator() {
@@ -1279,7 +1329,7 @@ function hKalkulator() {
   const medan = (nama, label, ph = '') => `<label class="medan"><span>${esc(label)}</span><input type="number" step="any" data-kalk="${nama}" value="${esc(kalk.isi[nama] ?? '')}" placeholder="${esc(ph)}"></label>`;
   return `${kepala('Kalkulator KPI', 'Tempat mencoba angka dan melihat langkah hitungnya. Tidak mengubah data dan tidak perlu kode kelompok.')}
   <section class="lembar kalk"><div class="badan"><form id="f-kalk" novalidate><div class="kisi">
-      <label class="medan penuh"><span>Indikator</span><select data-kalk-pilih>${`<optgroup label="KPI BSC">${pilihan(KPI.filter(x => x.komp).map(x => [x.id, `${x.id} ${x.nama}`]), q.id)}</optgroup><optgroup label="Indikator Nasional Mutu">${pilihan(INM.map(i => [i.k, `${i.kode} ${i.nama}`]), q.id)}</optgroup><optgroup label="Lainnya">${pilihan([['lain', 'KPI lain, target ditentukan sendiri']], q.id)}</optgroup>`}</select></label>
+      <label class="medan penuh"><span>Indikator</span><select data-kalk-pilih>${`<optgroup label="KPI BSC">${pilihan(KPI.filter(x => x.komp).map(x => [x.id, `${x.kode} ${x.nama}`]), q.id)}</optgroup><optgroup label="Indikator Nasional Mutu">${pilihan(INM.map(i => [i.k, `${i.kode} ${i.nama}`]), q.id)}</optgroup><optgroup label="Lainnya">${pilihan([['lain', 'KPI lain, target ditentukan sendiri']], q.id)}</optgroup>`}</select></label>
       <p class="penuh redup kecil">Rumus: ${esc(q.rumus)}</p>
       ${q.komp.map(([a, l]) => medan(a, l)).join('')}
       ${q.komp.length ? '' : medan('v', 'Realisasi')}
@@ -1290,6 +1340,91 @@ function hKalkulator() {
       <div class="baris-tb" style="padding-top:14px">${bisa ? `<button type="button" class="tb" data-aksi="kalk-data">Pakai data ${S.tahun}</button>` : ''}<button type="button" class="tb" data-aksi="kalk-kosong">Kosongkan</button></div></form>
     <div id="hasil-kalk" aria-live="polite">${hasilKalk()}</div></div></section>
   <p class="redup kecil" style="max-width:88ch">Rumus dan aturan warna mengikuti Modul Pertemuan 6 (BSC, satu angka di belakang koma) dan Pertemuan 10 (INM, dua angka di belakang koma). Hitungannya sama dengan yang dipakai di seluruh aplikasi.</p>`;
+}
+
+/* ---------- Uji data: 23 indikator dari angka mentah, lalu skor perspektif dan total ----------
+   Tidak menyentuh data bersama. Isian disimpan di browser ini saja. */
+const KUNCI_UJI = 'rapor-uji-v1';
+const MEDAN_UJI = [['hari','Hari dalam periode','hari'],['tt','Jumlah tempat tidur','TT'],['hp','Hari perawatan','hari'],['lama','Jumlah lama dirawat pasien keluar','hari'],['pasien','Pasien keluar (hidup + mati)','orang'],
+  ['pendapatan','Pendapatan layanan, tanpa subsidi','Rp juta'],['biaya','Biaya operasional','Rp juta'],['belanja','Total belanja (termasuk investasi)','Rp juta'],['piutang','Piutang usaha','Rp juta'],
+  ['awal','Karyawan awal tahun','orang'],['akhir','Karyawan akhir tahun','orang'],['pergi','Karyawan keluar','orang'],['latih','Karyawan dengan pelatihan ≥ 20 jam','orang'],['jam','Total jam pelatihan','jam']];
+/* Urutan 10 KPI, target modul, dan bahan hitungnya. Target CRR 80% mengikuti contoh SPM di materi Pertemuan 3. */
+const KPI_UJI = [['K4',[80],m => ({pendapatan:m.pendapatan, biaya:m.biaya})],['K5',[60],m => ({piutang:m.piutang, pendapatan:m.pendapatan})],['K1',[80],m => ({pendapatan:m.pendapatan, belanja:m.belanja})],
+  ['I1',[60,85],m => ({hp:m.hp, tt:m.tt, hari:m.hari})],['I2',[6,9],m => ({lama:m.lama, keluar:m.pasien})],['I3',[1,3],m => ({tt:m.tt, hari:m.hari, hp:m.hp, keluar:m.pasien})],['I4',[40,50],m => ({keluar:m.pasien, tt:m.tt})],
+  ['L1',[60],m => ({latih:m.latih, total:m.akhir})],['L2',[5,10],m => ({keluar:m.pergi, awal:m.awal, akhir:m.akhir})],['L5',[20],m => ({jam:m.jam, total:m.akhir})]];
+const UJI_KOSONG = () => ({m:{hari:'365'}, inm:{}, t:{}, komplain:false});
+let uji = (() => { try { const x = JSON.parse(localStorage.getItem(KUNCI_UJI)); return objek(x) && objek(x.m) && objek(x.inm) && objek(x.t) ? {...UJI_KOSONG(), ...x} : UJI_KOSONG(); } catch (_) { return UJI_KOSONG(); } })();
+const simpanUji = () => { try { localStorage.setItem(KUNCI_UJI, JSON.stringify(uji)); } catch (_) { /* penyimpanan diblokir, isian tetap ada sampai halaman ditutup */ } };
+/* Angka gaya Indonesia: 38.544 = tiga puluh delapan ribu, 95,63 = desimal. null = kosong, NaN = tidak terbaca */
+function angkaId(x) {
+  const s = String(x ?? '').replace(/[\s%]|^Rp\.?/gi, ''); if (!s) return null;
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) return Number(s.replace(/\./g, '').replace(',', '.'));
+  return /^-?\d+([.,]\d+)?$/.test(s) ? Number(s.replace(',', '.')) : NaN;
+}
+const tulisId = x => { const n = angkaId(x); return n == null || Number.isNaN(n) ? String(x ?? '') : fmt(n, 4); };
+function targetUji(id, bawaan) { return bawaan.map((v, i) => { const n = angkaId(uji.t[id + i]); return n > 0 ? n : v; }); }
+
+function hitungUji() {
+  const m = {}, salahM = {};
+  MEDAN_UJI.forEach(([k]) => { const n = angkaId(uji.m[k]); m[k] = Number.isNaN(n) || n < 0 ? null : n; if (Number.isNaN(n)) salahM[k] = 'Angka tidak terbaca'; else if (n < 0) salahM[k] = 'Tidak boleh negatif'; });
+  if (m.latih != null && m.akhir != null && m.latih > m.akhir) salahM.latih = 'Melebihi jumlah karyawan akhir tahun';
+  if (m.pergi != null && m.awal != null && m.akhir != null && m.pergi > m.awal + m.akhir) salahM.pergi = 'Melebihi jumlah karyawan';
+  if (m.hp != null && m.tt && m.hari && m.hp > m.tt * m.hari) salahM.hp = 'Melebihi kapasitas tempat tidur';
+  const kpi = KPI_UJI.map(([id, tb, ambil]) => {
+    const k = KPI.find(q => q.id === id), c = ambil(m), isi = Object.values(c), v = isi.every(q => q != null) ? k.hitung(c) : null, t = targetUji(id, tb), target = k.jenis === 3 ? t : t[0];
+    const rusak = id === 'L1' && salahM.latih || id === 'L2' && salahM.pergi || (id === 'I1' || id === 'I3') && salahM.hp;
+    if (v == null || !isFinite(v) || rusak) return {k, p:k.p, target, cap:null, ok:null, w:'kosong', ket:rusak || (v == null ? '' : 'Pembagi 0, belum bisa dihitung')};
+    const cap = capaianBsc(k.jenis, target, v), w = warna(cap), ok = memenuhi(k.jenis, target, bulat(v, 2));
+    return {k, p:k.p, target, v, cap, w, ok, hitung:TULIS_RUMUS[id](c), ket:ketTarget(k.jenis, target, v, w, ok)};
+  });
+  const inm = INM.map(i => {
+    const q = uji.inm[i.k] || {}, n = angkaId(q.n), d = angkaId(q.d), l = angkaId(q.v), t = targetUji('M' + i.k, [i.target])[0]; let v = null, galat = '';
+    if ([n, d, l].some(z => Number.isNaN(z))) galat = 'Angka tidak terbaca';
+    else if (n < 0 || d < 0 || l < 0) galat = 'Tidak boleh negatif';
+    else if (n != null && d != null) {
+      if (d === 0) galat = n === 0 ? '' : 'Denominator tidak boleh 0';
+      else if (i.indeks) { const r = n / d; if (r < 1 || r > 4) galat = 'Hasil bagi harus 1 sampai 4'; else v = r * 25; }
+      else if (n > d) galat = 'Numerator melebihi denominator';
+      else v = n / d * 100;
+    } else if (i.indeks && l != null) { if (l > 100) galat = 'Nilai paling besar 100'; else v = l; }
+    if (v == null) return {i, t, galat, cap:null, ok:null, w:'kosong'};
+    const cap = bulat(capaianMentah(i.jenis, t, v), 2), w = warna(cap); return {i, t, v, cap, w, ok:memenuhi(i.jenis, t, bulat(v, 2))};
+  });
+  const dari = k => { const x = inm.find(q => q.i.k === k); return x.v == null ? {nama:x.i.pendek, cap:null} : {nama:x.i.pendek, cap:capaianBsc(x.i.jenis, x.t, x.v)}; };
+  const p = {}; for (const q of 'KIL') p[q] = kpi.filter(x => x.p === q).map(x => ({nama:x.k.pendek, cap:x.cap}));
+  p.C = ['kepuasan', 'tunggu', ...(uji.komplain ? ['komplain'] : [])].map(dari);
+  const skor = {}; for (const q of 'KCIL') skor[q] = skorRata(p[q].map(x => x.cap));
+  const lengkap = [...'KCIL'].every(q => p[q].every(x => x.cap != null));
+  return {kpi, inm, p, skor, lengkap, total:[...'KCIL'].every(q => skor[q] != null) ? skorRata([...'KCIL'].map(q => skor[q])) : null, salahM, jml:kpi.filter(x => x.cap != null).length + inm.filter(x => x.cap != null).length};
+}
+function skorUji(h) {
+  const baris = (q, d) => { const isi = h.p[q].filter(x => x.cap != null), kurang = h.p[q].filter(x => x.cap == null).map(x => x.nama), v = h.skor[q];
+    return `<tr><td class="tebal">${d.nama}</td><td class="kecil">${isi.length ? `(${isi.map(x => `${esc(x.nama)} ${f1(x.cap)}`).join(' + ')}) ÷ ${isi.length}` : '–'}${kurang.length ? `<div class="redup">Belum diisi: ${esc(daftarKata(kurang))}</div>` : ''}</td><td class="angka tebal">${v == null ? '–' : f1(v)}</td><td>${kurang.length ? status('kosong', v == null ? null : 'Belum lengkap') : status(warna(v), ARTI_W[warna(v)])}</td></tr>`; };
+  return `<table class="padat" style="min-width:680px"><thead><tr><th scope="col" style="width:22%">Perspektif</th><th scope="col">Rata-rata capaian KPI (%)</th><th scope="col" class="angka">Skor</th><th scope="col">Predikat</th></tr></thead><tbody>${Object.entries(PERSPEKTIF).map(([q, d]) => baris(q, d)).join('')}
+    <tr class="total"><td class="tebal">Skor total</td><td class="kecil">${h.total == null ? 'Muncul setelah keempat perspektif punya skor' : `(${[...'KCIL'].map(q => f1(h.skor[q])).join(' + ')}) ÷ 4`}</td><td class="angka tebal" style="font-size:1.35rem">${h.total == null ? '–' : f1(h.total)}</td><td>${h.total == null || !h.lengkap ? status('kosong', 'Belum lengkap') : status(warna(h.total), ARTI_W[warna(h.total)])}</td></tr></tbody></table>`;
+}
+function kpiUji(h) {
+  return `<table class="padat" style="min-width:760px"><thead><tr><th scope="col" style="width:25%">KPI</th><th scope="col">Hasil</th><th scope="col">Target</th><th scope="col" class="angka">Capaian</th><th scope="col">Warna</th><th scope="col">Memenuhi target</th></tr></thead><tbody>${h.kpi.map(x => `<tr><td>${kn(x.k.kode, x.k.pendek)}</td><td><span class="tebal">${x.v == null ? '–' : esc(denganSatuan(x.v, x.k.satuan))}</span>${x.hitung ? `<div class="kecil redup">${x.hitung}</div>` : ''}</td><td>${esc(teksTarget({v:x.target, jenis:x.k.jenis}, x.k.satuan))}</td><td class="angka tebal">${x.cap == null ? '–' : f1(x.cap) + '%'}</td><td>${status(x.w)}</td><td>${x.ok == null ? '–' : x.ok ? 'Ya' : '<b>Tidak</b>'}${x.ket ? `<div class="kecil ${x.cap == null ? 'galat' : x.ok ? 'redup' : 'luar'}">${x.ket}</div>` : ''}</td></tr>`).join('')}</tbody></table>`;
+}
+const selUji = x => { const s = x.i.indeks ? '' : '%'; return [x.galat ? `<span class="galat">${x.galat}</span>` : x.v == null ? '–' : `<b>${fmt(x.v, 2, true)}${s}</b>`, `${x.i.jenis === 2 ? '≤' : x.t === 100 ? '' : '≥'} ${fmt(x.t, 2)}${s}`, x.cap == null ? '–' : fmt(x.cap, 2, true) + '%', x.ok == null ? '–' : x.ok ? 'Ya' : '<b>Tidak</b>', status(x.w)]; };
+function hUji() {
+  const h = hitungUji(), medan = (attr, nilai, label, kelas = '') => `<input type="text" inputmode="decimal" autocomplete="off" ${attr} value="${esc(tulisId(nilai))}" aria-label="${esc(label)}"${kelas ? ` class="${kelas}"` : ''}>`;
+  const target = [...KPI_UJI.map(([id, t]) => { const k = KPI.find(q => q.id === id); return [id, t, `${k.kode} ${k.pendek}`, k.satuan]; }), ...INM.map(i => ['M' + i.k, [i.target], `${i.kode} ${i.pendek}`, i.indeks ? 'indeks' : '%'])];
+  return `${kepala('Uji data, 23 indikator', 'Masukkan angka mentah, lalu 10 KPI BSC, 13 INM, skor tiap perspektif, dan skor total dihitung otomatis. Tidak mengubah data bersama dan tidak perlu kode kelompok.')}
+  <div class="baris-tb"><span id="jml-uji" class="tebal">${h.jml} dari 23 indikator terhitung</span><button class="tb" data-aksi="uji-kosong">Kosongkan semua</button></div>
+  <section class="lembar"><header><h2>Skor perspektif dan skor total</h2><label class="saklar"><input type="checkbox" data-uji-komplain${uji.komplain ? ' checked' : ''}> Ikutkan tanggap komplain di Pelanggan</label></header><div class="badan rapat gulir" id="skor-uji" aria-live="polite">${skorUji(h)}</div></section>
+  <section class="lembar"><header><h2>Data mentah BSC</h2><span class="redup kecil">Boleh memakai titik ribuan, misalnya 38.544. Desimal memakai koma.</span></header><div class="badan"><div class="kisi-uji">${MEDAN_UJI.map(([k, l, s]) => `<label class="medan"><span>${esc(l)} <span class="redup">(${s})</span></span>${medan(`data-uji="${k}"`, uji.m[k], l)}<span class="galat kecil" data-salah="${k}">${h.salahM[k] || ''}</span></label>`).join('')}</div></div></section>
+  <section class="lembar"><header><h2>Hasil 10 KPI BSC</h2><span class="redup kecil">BOR, AvLOS, TOI, BTO, dan turnover dinilai dengan rentang ideal</span></header><div class="badan rapat gulir" id="kpi-uji">${kpiUji(h)}</div></section>
+  <section class="lembar"><header><h2>13 Indikator Nasional Mutu</h2><span class="redup kecil">Nomor menurut PMK 30/2022</span></header><div class="badan rapat gulir"><table class="padat isian-uji" style="min-width:940px"><thead><tr><th scope="col" style="width:27%">Indikator</th><th scope="col">Numerator</th><th scope="col">Denominator</th><th scope="col">Capaian</th><th scope="col">Target</th><th scope="col">Pencapaian</th><th scope="col">Memenuhi target</th><th scope="col">Warna</th></tr></thead><tbody>${h.inm.map(x => { const q = uji.inm[x.i.k] || {}, i = x.i; return `<tr data-inm-uji="${i.k}"><td>${kn(i.kode, i.nama)}${i.indeks ? `<label class="medan menjorok" style="margin-top:6px"><span class="kecil">Atau isi nilai IKM langsung</span>${medan('data-uji-inm="v"', q.v, 'Nilai IKM')}</label>` : ''}</td><td>${medan('data-uji-inm="n"', q.n, 'Numerator ' + i.pendek)}</td><td>${medan('data-uji-inm="d"', q.d, 'Denominator ' + i.pendek)}</td>${selUji(x).map((s, n) => `<td data-h${n === 1 ? ' style="white-space:nowrap"' : ''}>${s}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div></section>
+  <details><summary>Ubah target</summary><div><p>Bawaan: target modul untuk BSC dan PMK 30/2022 untuk INM. Target CRR 80% memakai contoh SPM di materi Pertemuan 3, berbeda dari target RBA RSUD Rokan Hulu (65%). Kosongkan untuk kembali ke bawaan.</p>
+    <div class="kisi-uji">${target.map(([id, t, l, s]) => `<div class="medan"><span>${esc(l)} <span class="redup">(${s})</span></span><span class="dua-uji">${t.map((v, i) => `<input type="text" inputmode="decimal" autocomplete="off" data-uji-t="${id + i}" value="${esc(tulisId(uji.t[id + i]))}" placeholder="${fmt(v, 2)}" aria-label="Target ${esc(l)}${t.length > 1 ? i ? ', batas atas' : ', batas bawah' : ''}">`).join('')}</span></div>`).join('')}</div></div></details>
+  <div class="redup kecil" style="max-width:88ch;display:grid;gap:6px"><p>${BEDA_WARNA}</p><p>Kepuasan pasien: numerator (total nilai persepsi) ÷ denominator (total unsur terisi) × 25. Perspektif Pelanggan memakai IKM dan waktu tunggu rawat jalan, seperti di Modul Pertemuan 6. Cakupan dan jam pelatihan dibagi karyawan akhir tahun, seperti di Modul Pertemuan 5. Lama penagihan piutang memakai 360 hari, seperti di materi Pertemuan 3.</p><p>Isian halaman ini tersimpan di browser Anda saja.</p></div>`;
+}
+function segarkanUji() {
+  const h = hitungUji(); simpanUji();
+  $('#skor-uji').innerHTML = skorUji(h); $('#kpi-uji').innerHTML = kpiUji(h); $('#jml-uji').textContent = `${h.jml} dari 23 indikator terhitung`;
+  $$('[data-salah]').forEach(e => { e.textContent = h.salahM[e.dataset.salah] || ''; });
+  h.inm.forEach(x => { const s = selUji(x); $$(`[data-inm-uji="${x.i.k}"] [data-h]`).forEach((td, i) => { td.innerHTML = s[i]; }); });
 }
 
 /* =====================================================================
@@ -1392,7 +1527,7 @@ function panelSimulasi(p) {
     ${kotak(d, 'Dengan simulasi', `${semua.filter(x => x.dihitung).length} dari ${semua.length} KPI`, S.set.simulasi, d.lengkap || p)}
     ${kotak(t, 'Tanpa simulasi', `${nAda} dari ${semua.length} KPI${p || t.lengkap ? '' : `, hanya ${daftarKata(isi)}`}`, !S.set.simulasi, p ? nAda === semua.length || nAda > semua.length / 2 : t.lengkap)}</section>`;
 }
-const pesanSimulasi = teks => { const n = skorBsc(S.tahun, true).kpi.filter(x => x.n && x.n.a === 'simulasi').length; return n ? `<div class="pesan${n > 8 ? ' peringatan' : ''}"><p>${S.set.simulasi ? `<b>${n} dari 16 KPI tahun ${S.tahun} memakai angka simulasi.</b> ${teks}` : `<b>${n} KPI simulasi sedang disembunyikan.</b>`}</p><p>${saklarSim()}</p></div>` : ''; };
+const pesanSimulasi = teks => { const n = skorBsc(S.tahun, true).kpi.filter(x => x.n && x.n.a === 'simulasi').length; return n ? `<div class="pesan${n > KPI.length / 2 ? ' peringatan' : ''}"><p>${S.set.simulasi ? `<b>${n} dari ${KPI.length} KPI tahun ${S.tahun} memakai angka simulasi.</b> ${teks}` : `<b>${n} KPI simulasi sedang disembunyikan.</b>`}</p><p>${saklarSim()}</p></div>` : ''; };
 
 function setelanBsc(denganTt) {
   return `<div class="setelan" role="group" aria-label="Setelan perhitungan">
@@ -1424,7 +1559,7 @@ function hRingkasan() {
     ${Object.entries(PERSPEKTIF).map(([p, d]) => `<div class="baris"><div><a class="mapel" href="#/${d.rute}">${d.nama}</a></div>
       <ul class="kpis">${h.kpi.filter(x => x.k.p === p).map(x => `<li>${ikon(x.dihitung ? x.w : 'kosong')}<span>${esc(x.k.pendek)}${x.n && (x.n.a === 'simulasi' || x.n.a === 'estimasi') ? ' ' + lencanaAsal(x.n.a) : ''}</span><span class="angka">${x.cap == null ? '–' : f1(x.cap)}</span></li>`).join('')}</ul>
       <div class="nilai">${h.p[p] == null ? '–' : f1(h.p[p])}${dua(h.p[p], tanpa.p[p], adaSim(p))}</div><div class="pred">${status(warna(h.p[p]), ARTI_W[warna(h.p[p])])}</div><p class="catatan">${esc(catatanPerspektif(p, h))}</p></div>`).join('')}
-    <div class="baris jumlah"><div class="tebal">Nilai rata-rata<br><span class="redup kecil" style="font-weight:400">${h.lengkap ? 'Empat perspektif, bobot sama' : 'Belum semua perspektif terisi'}</span></div><div class="kosongkan"><a href="#/semua">Lihat 16 KPI dalam satu tabel</a></div>
+    <div class="baris jumlah"><div class="tebal">Nilai rata-rata<br><span class="redup kecil" style="font-weight:400">${h.lengkap ? 'Empat perspektif, bobot sama' : 'Belum semua perspektif terisi'}</span></div><div class="kosongkan"><a href="#/semua">Lihat ${KPI.length} KPI dalam satu tabel</a></div>
       <div class="nilai">${h.total == null ? '–' : f1(h.total)}${dua(h.total, tanpa.total, adaSim())}</div><div class="pred">${h.lengkap ? status(warna(h.total), ARTI_W[warna(h.total)]) : status('kosong', 'Belum lengkap')}</div>
       <p class="catatan">${merah.length ? `Ada ${merah.length} KPI merah: ${esc(merah.map(x => x.k.pendek).join(', '))}. ${merahSim ? `${merahSim === merah.length ? 'Semuanya' : merahSim + ' di antaranya'} simulasi. ` : ''}Jangan berhenti pada nilai rata-rata.` : 'Tidak ada KPI merah pada data yang tersedia.'}</p></div>
     <footer><span>${ikonTeks('hijau', '≥ 95')}</span><span>${ikonTeks('kuning', '85 sampai < 95')}</span><span>${ikonTeks('merah', '< 85')}</span><span>Capaian dibatasi 0–120%. Target: ${S.set.acuan === 'rba' ? 'RBA rumah sakit bila ada, selain itu standar nasional' : 'standar nasional bila ada'}.</span></footer>
@@ -1446,7 +1581,7 @@ function petaPanas(th) {
 }
 function tabelPrioritas(merah, pri) {
   const cari = (j, r) => daftarInisiatif().find(a => a.jenis === j && a.ref === r && a.tahun === S.tahun);
-  const baris = [...merah.map(x => ({j:'kpi', r:x.k.id, kode:x.k.id, n:x.k.nama, c:x.cap, w:x.w, a:x.n.a})), ...pri.map(x => ({j:'inm', r:x.ind.k, kode:x.ind.kode, n:x.ind.nama, c:x.cap, w:x.w, a:x.g.a}))]
+  const baris = [...merah.map(x => ({j:'kpi', r:x.k.id, kode:x.k.kode, n:x.k.nama, c:x.cap, w:x.w, a:x.n.a})), ...pri.map(x => ({j:'inm', r:x.ind.k, kode:x.ind.kode, n:x.ind.nama, c:x.cap, w:x.w, a:x.g.a}))]
     .sort((a, b) => (a.a === 'simulasi') - (b.a === 'simulasi') || (b.w === 'merah') - (a.w === 'merah') || a.c - b.c);
   if (!baris.length) return '<p style="padding:0 22px 20px">Tidak ada KPI merah atau INM yang belum memenuhi standar pada data tahun ini.</p>';
   return `<table class="prioritas"><thead><tr><th scope="col">Indikator</th><th scope="col" class="angka">Pencapaian</th><th scope="col">Status</th><th scope="col">Inisiatif</th><th scope="col">Penanggung jawab</th></tr></thead><tbody>
@@ -1468,11 +1603,11 @@ function hPerspektif(p) {
   ${setelanBsc(p === 'I')}
   <section class="lembar"><header><h2>Kartu indikator ${S.tahun}</h2><span class="redup kecil">Target bercetak tebal dipakai untuk menghitung nilai</span></header><div class="badan rapat gulir"><table style="min-width:960px">
     <thead><tr><th scope="col" style="width:24%">KPI</th><th scope="col" style="width:22%">Rumus dan pemilik data</th><th scope="col">Target RBA</th><th scope="col">Standar</th><th scope="col">Realisasi</th><th scope="col" style="width:150px">Capaian</th><th scope="col">Status</th></tr></thead><tbody>
-    ${daftar.map(x => `<tr><td><button class="buka" data-aksi="kpi" data-id="${x.k.id}">${kn(x.k.id, x.k.nama)}</button><div class="kecil redup menjorok">${esc(x.k.sasaran)}. ${x.k.tipe === 'lead' ? 'Lead (pendorong)' : 'Lag (hasil)'}${x.k.modal ? ', ' + x.k.modal.toLowerCase() : ''}.</div></td>
+    ${daftar.map(x => `<tr><td><button class="buka" data-aksi="kpi" data-id="${x.k.id}">${kn(x.k.kode, x.k.nama)}</button><div class="kecil redup menjorok">${esc(x.k.sasaran)}. ${x.k.tipe === 'lead' ? 'Lead (pendorong)' : 'Lag (hasil)'}${x.k.modal ? ', ' + x.k.modal.toLowerCase() : ''}.</div></td>
       <td class="kecil">${esc(x.k.rumus)}<div class="redup">${esc(x.k.data)}</div></td>${targetSel(x.k)}
       <td><div class="tebal">${x.n ? esc(denganSatuan(x.n.v, x.k.satuan === 'indeks' ? '' : x.k.satuan)) : '–'}</div>${x.n ? lencanaAsal(x.n.a) + tandaUbah(x.k, x.n) : `${x.sembunyi ? '<div class="kecil redup" style="margin-bottom:4px">Simulasi disembunyikan</div>' : ''}<button class="tb" data-aksi="kpi" data-id="${x.k.id}">Isi data</button>`}</td>
       <td>${x.cap == null ? '–' : `<span class="tebal">${f1(x.cap)}%</span>${batangMini(x.cap, x.w)}`}</td>
-      <td>${status(x.w)}${x.ok === false && x.w === 'hijau' ? '<div class="kecil redup" style="margin-top:4px">Belum memenuhi target</div>' : ''}</td></tr>`).join('')}</tbody></table></div></section>
+      <td>${status(x.w)}${ketKpi(x) ? `<div class="kecil ${x.ok ? 'redup' : 'luar'}" style="margin-top:4px">${ketKpi(x)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div></section>
   ${p === 'C' ? `<section class="lembar"><header><h2>Nilai sembilan unsur kepuasan, 2024</h2><span class="redup kecil">Skala 1–4, dari laporan SKM RSUD</span></header><div class="badan"><div class="gulir"><table><thead><tr><th scope="col">Unsur</th><th scope="col" class="angka">Semester 1</th><th scope="col" class="angka">Semester 2</th><th scope="col" class="angka">Perubahan</th></tr></thead><tbody>${UNSUR_IKM.map(u => `<tr><td><span class="kode">${u[0]}</span> ${u[1]}${u[0] === 'U3' ? ' <span class="redup">(terendah)</span>' : ''}</td><td class="angka">${fmt(u[2], 2, true)}</td><td class="angka">${fmt(u[3], 2, true)}</td><td class="angka">${u[3] - u[2] >= 0 ? '+' : '−'}${fmt(Math.abs(u[3] - u[2]), 2, true)}</td></tr>`).join('')}</tbody></table></div>
     <p class="redup kecil" style="padding-top:12px">Sumber: ${tautan('skm1', 'SKM Semester 1')} dan ${tautan('skm2', 'SKM Semester 2')}. Keluhan yang tercatat: dokter terlambat masuk poli dan antrean obat sampai 2 jam.</p></div></section>`
    : `<section class="lembar"><header><h2>${esc(g.judul)}</h2><span class="redup kecil">${esc(g.satuan)}</span></header><div class="badan">${wadahGrafik({judul:g.judul, x:Object.keys(g.data), y:Object.values(g.data), satuan:g.satuan, garis:g.garis, tengah:true})}<p class="redup kecil" style="padding-top:8px">${esc(g.ket)}</p></div></section>`}`;
@@ -1483,7 +1618,7 @@ function hPeta() {
   return `${kepala('Peta strategi', 'Dibaca dari bawah ke atas. Setiap panah berarti “mendorong”. Pilih satu KPI untuk menyorot jalurnya.')}
   ${pesanSimulasi('Kotaknya bergaris putus-putus.')}
   <section class="lembar"><div class="badan gulir" style="padding-top:12px"><div class="peta" id="peta"><svg class="panah" aria-hidden="true"></svg>
-    ${Object.entries(PERSPEKTIF).map(([p, d]) => `<div class="jalur"><div><b>${d.nama}</b><div class="kecil redup">Nilai ${h.p[p] == null ? '–' : f1(h.p[p])}</div></div><div class="simpul">${h.kpi.filter(x => x.k.p === p).map(x => `<button class="smp${x.n && x.n.a === 'simulasi' ? ' sim' : ''}" data-aksi="sorot" data-id="${x.k.id}" aria-pressed="false"><b>${x.k.id}${ikon(x.w)}</b><span>${esc(x.k.pendek)}</span><span class="redup">${x.n ? esc(denganSatuan(x.n.v, x.k.satuan === 'indeks' ? '' : x.k.satuan.replace('/tahun', ''), 1)) : x.sembunyi ? 'Disembunyikan' : 'Belum ada data'}${x.n && x.n.a === 'simulasi' ? ' (simulasi)' : ''}</span><span class="redup">target ${esc(teksTarget(x.t, x.k.satuan.replace('/tahun', '')))}</span></button>`).join('')}</div></div>`).join('')}</div></div></section>
+    ${Object.entries(PERSPEKTIF).map(([p, d]) => `<div class="jalur"><div><b>${d.nama}</b><div class="kecil redup">Nilai ${h.p[p] == null ? '–' : f1(h.p[p])}</div></div><div class="simpul">${h.kpi.filter(x => x.k.p === p).map(x => `<button class="smp${x.n && x.n.a === 'simulasi' ? ' sim' : ''}" data-aksi="sorot" data-id="${x.k.id}" aria-pressed="false"><b>${x.k.kode}${ikon(x.w)}</b><span>${esc(x.k.pendek)}</span><span class="redup">${x.n ? esc(denganSatuan(x.n.v, x.k.satuan === 'indeks' ? '' : x.k.satuan.replace('/tahun', ''), 1)) : x.sembunyi ? 'Disembunyikan' : 'Belum ada data'}${x.n && x.n.a === 'simulasi' ? ' (simulasi)' : ''}</span><span class="redup">target ${esc(teksTarget(x.t, x.k.satuan.replace('/tahun', '')))}</span></button>`).join('')}</div></div>`).join('')}</div></div></section>
   <section class="lembar"><header><h2 id="judul-alur">Alasan setiap panah</h2><button class="tb" data-aksi="sorot-utama">Sorot jalur utama</button></header><div class="badan">
     <p class="redup kecil" style="max-width:76ch;padding-bottom:10px">Hubungan ini hipotesis kelompok, sebagian diadaptasi dari Modul Pertemuan 5 dan 6. Belum diuji secara statistik.</p>
     <ul class="alur" id="alur">${PANAH.map((q, i) => `<li data-i="${i}"><b>${esc(cari(q.d).k.pendek)} <span aria-label="mendorong">→</span> ${esc(cari(q.k).k.pendek)}</b><span>${esc(q.t)}${q.utama ? ' <span class="redup">(jalur utama)</span>' : ''}</span></li>`).join('')}</ul></div></section>`;
@@ -1533,9 +1668,9 @@ function hPohon() {
 
 function hInisiatif() {
   const h = skorBsc(), th = PERIODE.find(p => p.id === 'th').b, ada = daftarInisiatif().filter(a => a.tahun === S.tahun);
-  const info = a => { if (a.jenis === 'inm') { const i = INM.find(q => q.k === a.ref), x = hasilInm(i, S.tahun, th); return {kode:i.kode, n:i.nama, c:x.cap, w:x.w, ok:x.ok}; } const x = h.kpi.find(q => q.k.id === a.ref); return {kode:x.k.id, n:x.k.nama, c:x.cap, w:x.w, ok:x.ok, a:x.n && x.n.a}; };
+  const info = a => { if (a.jenis === 'inm') { const i = INM.find(q => q.k === a.ref), x = hasilInm(i, S.tahun, th); return {kode:i.kode, n:i.nama, c:x.cap, w:x.w, ok:x.ok}; } const x = h.kpi.find(q => q.k.id === a.ref); return {kode:x.k.kode, n:x.k.nama, c:x.cap, w:x.w, ok:x.ok, a:x.n && x.n.a}; };
   const urut = ada.map(a => ({a, i:info(a)})).sort((x, y) => (x.i.a === 'simulasi') - (y.i.a === 'simulasi') || (y.i.w === 'merah') - (x.i.w === 'merah') || (x.i.c ?? 999) - (y.i.c ?? 999));
-  const belum = [...h.kpi.filter(x => x.dihitung && (x.w === 'merah' || x.w === 'kuning')).map(x => ({j:'kpi', r:x.k.id, n:`${x.k.id} ${x.k.pendek}`, w:x.w, a:x.n.a})), ...INM.map(i => hasilInm(i, S.tahun, th)).filter(x => x.w === 'merah' || x.w === 'kuning').map(x => ({j:'inm', r:x.ind.k, n:`${x.ind.kode} ${x.ind.pendek}`, w:x.w}))].filter(b => !ada.some(a => a.jenis === b.j && a.ref === b.r || b.j === 'kpi' && a.jenis === 'inm' && a.ref === KPI.find(k => k.id === b.r).inm)).sort((x, y) => (x.a === 'simulasi') - (y.a === 'simulasi'));
+  const belum = [...h.kpi.filter(x => x.dihitung && (x.w === 'merah' || x.w === 'kuning')).map(x => ({j:'kpi', r:x.k.id, n:`${x.k.kode} ${x.k.pendek}`, w:x.w, a:x.n.a})), ...INM.map(i => hasilInm(i, S.tahun, th)).filter(x => x.w === 'merah' || x.w === 'kuning').map(x => ({j:'inm', r:x.ind.k, n:`${x.ind.kode} ${x.ind.pendek}`, w:x.w}))].filter(b => !ada.some(a => a.jenis === b.j && a.ref === b.r || b.j === 'kpi' && a.jenis === 'inm' && a.ref === KPI.find(k => k.id === b.r).inm)).sort((x, y) => (x.a === 'simulasi') - (y.a === 'simulasi'));
   return `${kepala('Inisiatif perbaikan', 'Setiap KPI kuning atau merah harus punya inisiatif, penanggung jawab, dan waktu. Urutannya: merah lebih dulu, lalu pencapaian terendah.')}
   ${pesanSimulasi('Inisiatif untuk KPI simulasi hanya latihan, jangan dijadikan usulan untuk RS.')}
   <div class="baris-tb"><button class="tb utama" data-aksi="inisiatif-baru">Tambah inisiatif</button></div>
@@ -1547,23 +1682,25 @@ function hInisiatif() {
   <p class="redup kecil" style="max-width:86ch">Referensi penelitian dicari di PubMed dan jurnal MARSI. Inisiatif dan penanggung jawab adalah usulan kelompok berdasarkan data tahun itu, bukan rencana resmi atau kegiatan yang sudah dilakukan RSUD Rokan Hulu.</p>`;
 }
 
+const BEDA_P10 = `Modul Pertemuan 10 memakai nomor lain untuk ${daftarKata(INM.filter(i => i.p10 && i.p10 !== i.kode).map(i => `${kecil(i.pendek)} (${i.p10} di modul, ${i.kode} di sini)`))}.`;
 const pilihPeriode = kini => `<label class="saklar">Periode <select data-aksi-ubah="periode"><optgroup label="Triwulan">${pilihan(PERIODE.slice(0, 4).map(p => [p.id, p.nama]), kini)}</optgroup><optgroup label="Semester dan tahun">${pilihan(PERIODE.slice(4, 7).map(p => [p.id, p.nama]), kini)}</optgroup><optgroup label="Bulan">${pilihan(PERIODE.slice(7).map(p => [p.id, p.nama]), kini)}</optgroup></select></label>`;
 function hInm(g) {
   const semua = g === 's', p = PERIODE.find(q => q.id === (semua ? S.periodeS : S.periode)), daftar = INM.filter(i => semua || i.g === g).map(i => hasilInm(i, S.tahun, p.b)), tanpaIkm = g !== 'm' && !p.b.some(b => b % 6 === 0) && !daftar.find(x => x.ind.indeks).g, ada = daftar.filter(x => x.cap != null), pri = urutPrioritas(daftar), penuhi = ada.filter(x => x.ok).length;
   const rerata = ada.length ? bulat(rata(ada.map(x => x.cap)), 2) : null, perBulan = p.b.length === 3, label = p.id === 'th' ? `tahun ${S.tahun}` : `${p.nama} ${S.tahun}`, janggal = daftar.flatMap(x => x.g ? x.g.j.map(j => `${x.ind.kode}: ${j}`) : []);
   const adaPembilang = ada.some(x => x.g.n != null);
-  return `${kepala(semua ? 'INM gabungan, 13 indikator' : g === 'm' ? 'INM wilayah medis' : 'INM wilayah manajerial', semua ? 'Seluruh Indikator Nasional Mutu rumah sakit menurut PMK 30/2022 Pasal 4 ayat (4): sembilan wilayah medis dan empat wilayah manajerial.' : g === 'm' ? 'Sembilan indikator PMK 30/2022 yang mengukur pelayanan klinis (M1–M9).' : 'Empat indikator PMK 30/2022 yang mengukur akses, ketepatan waktu, dan kepuasan.')}
+  return `${kepala(semua ? 'INM gabungan, 13 indikator' : g === 'm' ? 'INM wilayah medis' : 'INM wilayah manajerial', semua ? 'Seluruh Indikator Nasional Mutu rumah sakit menurut PMK 30/2022 Pasal 4 ayat (4): sembilan wilayah medis dan empat wilayah manajerial.' : g === 'm' ? 'Sembilan indikator PMK 30/2022 yang mengukur pelayanan klinis.' : 'Empat indikator PMK 30/2022 yang mengukur akses, ketepatan waktu, dan kepuasan.')}
   <div class="baris-tb">${pilihPeriode(p.id)}<a class="tb" href="#/pelaporan">Isi atau ubah data bulanan</a></div>
   ${!ada.length ? `<div class="pesan peringatan"><p>Belum ada data INM untuk ${label}. Pilih periode lain, atau isi datanya di halaman pelaporan bulanan.</p></div>` : `
   <section class="tafsir" aria-label="Tafsiran">${tafsirInm(daftar, ada, pri, penuhi, rerata, label)}${tanpaIkm ? '<p>Kepuasan pasien tidak dinilai pada periode ini karena diukur per semester (Juni dan Desember). Pilih semester atau setahun untuk melihatnya.</p>' : ''}</section>
   <section class="lembar"><header><h2>Capaian ${esc(label)}</h2><span class="redup kecil">${penuhi} dari ${ada.length} indikator yang dinilai memenuhi standar PMK</span></header><div class="badan rapat gulir"><table class="padat${adaPembilang ? '' : ' tanpa-pn'}" style="min-width:${perBulan ? 1000 : 860}px"><thead><tr><th scope="col" style="width:${perBulan ? 27 : 36}%">Indikator</th><th scope="col" class="angka">Pembilang</th><th scope="col" class="angka">Penyebut</th>${perBulan ? p.b.map(b => `<th scope="col" class="angka">${BLN[b - 1]}</th>`).join('') : ''}<th scope="col" class="angka">Capaian</th><th scope="col" class="angka">Target</th><th scope="col" class="angka">Pencapaian</th><th scope="col">Standar</th><th scope="col">Warna</th></tr></thead><tbody>
-    ${daftar.map((x, n) => { const i = x.ind, sat = i.indeks ? '' : '%'; return `${semua && (n === 0 || daftar[n - 1].ind.g !== i.g) ? `<tr class="kelompok"><th scope="rowgroup" colspan="${perBulan ? 11 : 8}">${i.g === 'm' ? 'Wilayah medis (9 indikator)' : 'Wilayah manajerial (4 indikator)'}</th></tr>` : ''}<tr><td><button class="buka" data-aksi="profil-inm" data-k="${i.k}">${kn(i.kode, i.nama)}</button>${i.g === 'm' ? `<div class="kecil redup menjorok">${esc(i.kel)}</div>` : ''}</td>
+    ${daftar.map(x => { const i = x.ind, sat = i.indeks ? '' : '%'; return `<tr><td><button class="buka" data-aksi="profil-inm" data-k="${i.k}">${kn(i.kode, i.nama)}</button>${semua || i.g === 'm' ? `<div class="kecil redup menjorok">${semua && i.g === 'm' ? 'Wilayah medis, ' + esc(kecil(i.kel)) : esc(i.kel)}</div>` : ''}</td>
       <td class="angka">${x.g && x.g.n != null ? fmt(x.g.n, 0) : '–'}</td><td class="angka">${x.g && x.g.d != null ? fmt(x.g.d, 0) : '–'}</td>${perBulan ? p.b.map(b => { const s = selInm(S.tahun, b, i.k); return `<td class="angka"${s && s.j ? ` data-tip="${esc(s.j)}"` : ''}>${s ? fmt(s.v, 2) + sat + (s.j ? '*' : '') : '–'}</td>`; }).join('') : ''}
       <td class="angka tebal">${x.g ? fmt(x.g.v, 2, true) + sat : '–'}</td><td class="angka">${i.jenis === 2 ? '≤' : i.target === 100 ? '' : '≥'} ${fmt(i.target, 2)}${sat}</td><td class="angka tebal">${x.cap == null ? '–' : fmt(x.cap, 2, true) + '%'}</td><td>${x.ok == null ? '–' : x.ok ? 'Ya' : '<b>Tidak</b>'}</td><td>${i.indeks && tanpaIkm ? status('kosong', 'Per semester') : status(x.w)}</td></tr>`; }).join('')}</tbody></table></div></section>
   <section class="lembar"><header><h2>Pencapaian terhadap target, ${esc(label)}</h2><span class="redup kecil">Garis putus-putus: batas kuning 85% dan hijau 95%. Maksimal 120%.</span></header><div class="badan">${daftarBatang(daftar.map(x => ({n:`${x.ind.kode} ${x.ind.pendek}`, c:x.cap, w:x.w, tip:x.g ? `${x.ind.nama}\nCapaian ${fmt(x.g.v, 2)}, target ${fmt(x.ind.target, 2)}\nPencapaian ${fmt(x.cap, 2)}% (${NAMA_W[x.w]})` : 'Belum ada data'})))}</div></section>
   <div class="redup kecil" style="max-width:88ch;display:grid;gap:6px"><p>Capaian menjawab “berapa persen yang patuh”. Pencapaian menjawab “seberapa dekat dengan target”. Kolom Standar menilai kepatuhan pada PMK, terpisah dari warna.</p>
     ${adaPembilang ? '' : '<p>Portal Kemenkes hanya menampilkan persentase, jadi pembilang dan penyebut kosong. Nilai beberapa bulan dirata-ratakan tanpa bobot. Bila pembilang dan penyebut setiap bulan diisi, aplikasi menjumlahkannya.</p>'}
-    ${g !== 'm' ? '<p>Penundaan operasi elektif dihitung dengan rumus “makin kecil makin baik”. Kode MN1–MN4 dibuat aplikasi ini.</p>' : ''}
+    <p>Nomor M1–M13 mengikuti urutan PMK 30/2022 Pasal 4 ayat (4), sama dengan portal Kemenkes.${g !== 'n' ? ' ' + BEDA_P10 : ''}</p>
+    ${g !== 'm' ? '<p>Penundaan operasi elektif dihitung dengan rumus “makin kecil makin baik”.</p>' : ''}
     ${janggal.length ? `<p><b>Perlu dicek:</b> ${esc([...new Set(janggal)].slice(0, 6).join(' '))}</p>` : ''}</div>`}`;
 }
 function tafsirInm(daftar, ada, pri, penuhi, rerata, label) {
@@ -1607,14 +1744,14 @@ function hPanduan() {
   const cek = b => b ? status('hijau', 'Cocok') : status('merah', 'Berbeda');
   const bsc = (d, n) => d.map(([k, nm, j, t, r, c, w]) => { const x = capaianBsc(j, t, r); return `<tr><td>${n} <span class="kode">${k}</span> ${esc(nm)}</td><td class="angka">${Array.isArray(t) ? t.map(v => fmt(v, 2)).join('–') : fmt(t, 2)}</td><td class="angka">${fmt(r, 2)}</td><td class="angka">${f1(x)}% ${NAMA_W[warna(x)]}</td><td class="angka">${f1(c)}% ${w}</td><td>${cek(x === c && NAMA_W[warna(x)] === w)}</td></tr>`; }).join('');
   const sp = p => skorRata(UJI.bscX.filter(x => x[0][0] === p).map(x => capaianBsc(x[2], x[3], x[4]))), tot = skorRata([...'KCIL'].map(sp));
-  const profil = g => INM.filter(i => i.g === g).map(i => `<tr><td>${kn(i.kode, i.nama)}</td><td>${esc(i.num)}</td><td>${esc(i.den)}</td><td class="angka">${i.jenis === 2 ? '≤' : i.target === 100 ? '' : '≥'} ${fmt(i.target, 2)}${i.indeks ? '' : '%'}</td><td>${esc(i.eks)}</td><td>${esc(i.unit)}</td></tr>`).join('');
+  const profil = () => INM.map(i => `<tr><td>${kn(i.kode, i.nama)}</td><td>${esc(i.num)}</td><td>${esc(i.den)}</td><td class="angka">${i.jenis === 2 ? '≤' : i.target === 100 ? '' : '≥'} ${fmt(i.target, 2)}${i.indeks ? '' : '%'}</td><td>${esc(i.eks)}</td><td>${esc(i.unit)}</td></tr>`).join('');
   return `${kepala('Panduan', 'Cara membaca nilai, rumus yang dipakai, dan bukti bahwa hitungannya cocok dengan modul.')}
   <div>
   <details open><summary>Cara menghitung nilai BSC</summary><div>
-    <p>Ingin mencoba dengan angka sendiri? Buka <a href="#/kalkulator">Kalkulator KPI</a>.</p>
+    <p>Ingin mencoba dengan angka sendiri? Buka <a href="#/uji">Uji data</a> untuk 23 indikator sekaligus, atau <a href="#/kalkulator">Kalkulator KPI</a> untuk satu indikator beserta langkahnya.</p>
     <p><b>1. Tentukan arah KPI.</b> Setiap KPI diubah menjadi capaian dalam persen agar bisa dibandingkan.</p>
     <table><thead><tr><th scope="col">Arah</th><th scope="col">Rumus capaian</th><th scope="col">Contoh</th></tr></thead><tbody>
-      <tr><td>Makin besar makin baik</td><td>Realisasi ÷ target × 100%</td><td>IKM, CRR, pelatihan</td></tr><tr><td>Makin kecil makin baik</td><td>100% − (kelebihan ÷ target × 100%)</td><td>NDR, GDR, penundaan operasi</td></tr><tr><td>Harus dalam rentang</td><td>100% di dalam rentang; di bawahnya pakai rumus pertama, di atasnya rumus kedua</td><td>BOR, AvLOS, TOI, BTO, turnover</td></tr></tbody></table>
+      <tr><td>Makin besar makin baik</td><td>Realisasi ÷ target × 100%</td><td>IKM, POBO, CRR, pelatihan</td></tr><tr><td>Makin kecil makin baik</td><td>100% − (kelebihan ÷ target × 100%)</td><td>Lama penagihan piutang, NDR, GDR, penundaan operasi</td></tr><tr><td>Harus dalam rentang</td><td>100% di dalam rentang; di bawahnya pakai rumus pertama, di atasnya rumus kedua</td><td>BOR, AvLOS, TOI, BTO, turnover</td></tr></tbody></table>
     <p><b>2. Batasi 0–120%.</b> Satu KPI yang sangat tinggi tidak boleh menutupi KPI lain yang buruk.</p>
     <p><b>3. Beri warna.</b> Hijau ≥ 95%, kuning 85% sampai &lt; 95%, merah &lt; 85%.</p>
     <p><b>4. Hitung nilai.</b> Nilai perspektif adalah rata-rata capaian KPI-nya. Nilai akhir adalah rata-rata empat perspektif. Setiap tahap dibulatkan satu angka di belakang koma, seperti di Modul Pertemuan 6.</p>
@@ -1624,22 +1761,22 @@ function hPanduan() {
     <p>Penundaan operasi elektif makin kecil makin baik. Bila dihitung dengan capaian ÷ target, penundaan 2% malah tampak merah (40%). Karena itu aplikasi memakai rumus “makin kecil makin baik” dari Modul Pertemuan 6.</p>
     <p>Untuk triwulan, semester, dan tahun, pembilang dan penyebut dijumlahkan bila semuanya terisi. Bila hanya ada persentase, aplikasi memakai rata-rata sederhana antarbulan.</p>
     <p>Prioritas: merah lebih dulu, lalu pencapaian terendah. Bila sama, dahulukan indikator keselamatan.</p></div></details>
-  <details><summary>Profil 13 Indikator Nasional Mutu</summary><div class="gulir" style="max-width:none"><table style="min-width:900px"><thead><tr><th scope="col">Indikator</th><th scope="col">Pembilang</th><th scope="col">Penyebut</th><th scope="col" class="angka">Target</th><th scope="col">Yang perlu diperhatikan</th><th scope="col">Pengumpul data (praktik umum)</th></tr></thead><tbody>${profil('m')}${profil('n')}</tbody></table></div></details>
+  <details><summary>Profil 13 Indikator Nasional Mutu</summary><div class="gulir" style="max-width:none"><table style="min-width:900px"><thead><tr><th scope="col">Indikator</th><th scope="col">Pembilang</th><th scope="col">Penyebut</th><th scope="col" class="angka">Target</th><th scope="col">Yang perlu diperhatikan</th><th scope="col">Pengumpul data (praktik umum)</th></tr></thead><tbody>${profil()}</tbody></table><p class="redup kecil">${BEDA_P10}</p></div></details>
   <details><summary>Uji hitungan terhadap contoh modul</summary><div class="gulir" style="max-width:none">
     <p>Angka “Aplikasi” dihitung langsung oleh mesin skor saat halaman ini dibuka.</p>
     <table style="min-width:760px"><caption>BSC, Modul Pertemuan 6 (RSUD “X” dan RS “Y”)</caption><thead><tr><th scope="col">KPI</th><th scope="col" class="angka">Target</th><th scope="col" class="angka">Realisasi</th><th scope="col" class="angka">Aplikasi</th><th scope="col" class="angka">Modul</th><th scope="col">Hasil</th></tr></thead><tbody>${bsc(UJI.bscX, 'X')}
       <tr><td><b>X Nilai akhir</b></td><td></td><td></td><td class="angka">${f1(tot)}</td><td class="angka">${f1(UJI.skorX.total)}</td><td>${cek(tot === UJI.skorX.total && [...'KCIL'].every(p => sp(p) === UJI.skorX[p]))}</td></tr>${bsc(UJI.bscY, 'Y')}
       <tr><td><b>Y Nilai akhir</b></td><td></td><td></td><td class="angka">${f1(skorRata(UJI.bscY.map(x => capaianBsc(x[2], x[3], x[4]))))}</td><td class="angka">${f1(UJI.skorY)}</td><td>${cek(skorRata(UJI.bscY.map(x => capaianBsc(x[2], x[3], x[4]))) === UJI.skorY)}</td></tr></tbody></table>
     <table style="min-width:760px"><caption>INM, Modul Pertemuan 10 (RSUD “X”, Triwulan III 2026)</caption><thead><tr><th scope="col">Indikator</th><th scope="col" class="angka">Pembilang</th><th scope="col" class="angka">Penyebut</th><th scope="col" class="angka">Aplikasi</th><th scope="col" class="angka">Modul</th><th scope="col">Hasil</th></tr></thead><tbody>${UJI.inm.map(([k, n, d, c, q, s, w]) => { const i = INM.find(z => z.k === k), v = n / d * 100, x = pencapaianInm(i, v), sama = x === q, ww = NAMA_W[warna(x)]; return `<tr><td><span class="kode">${i.kode}</span> ${esc(i.pendek)}</td><td class="angka">${fmt(n, 0)}</td><td class="angka">${fmt(d, 0)}</td><td class="angka">${fmt(bulat(v, 2), 2)}% → ${fmt(x, 2)}% ${ww}</td><td class="angka">${fmt(c, 2)}% → ${fmt(q, 2)}% ${w}</td><td>${sama && ww === w ? cek(true) : sama ? status('kuning', 'Warna di modul keliru') : cek(false)}</td></tr>`; }).join('')}</tbody></table>
-    <p class="redup kecil">M3 bernilai 97%. Tabel modul menulis Kuning, padahal aturannya ≥ 95% Hijau, dan teks Langkah 4 di modul yang sama menyebutnya hijau.</p></div></details>
-  <details><summary>Istilah</summary><div><dl class="pasangan"><dt>Lead</dt><dd>Indikator pendorong. Bisa dikendalikan sekarang, misalnya jam pelatihan.</dd><dt>Lag</dt><dd>Indikator hasil. Baru terlihat belakangan, misalnya CRR dan IKM.</dd><dt>CRR</dt><dd>Cost Recovery Rate: bagian belanja RS yang ditutup pendapatan layanannya sendiri.</dd><dt>Hari perawatan</dt><dd>Dari sensus harian pasien yang masih dirawat. Dipakai untuk BOR dan TOI.</dd><dt>Lama dirawat</dt><dd>Dihitung saat pasien keluar. Dipakai untuk AvLOS. Jangan ditukar dengan hari perawatan.</dd></dl></div></details></div>`;
+    <p class="redup kecil">Identifikasi pasien (M3) bernilai 97%. Tabel modul menulis Kuning, padahal aturannya ≥ 95% Hijau, dan teks Langkah 4 di modul yang sama menyebutnya hijau.</p></div></details>
+  <details><summary>Istilah</summary><div><dl class="pasangan"><dt>Lead</dt><dd>Indikator pendorong. Bisa dikendalikan sekarang, misalnya jam pelatihan.</dd><dt>Lag</dt><dd>Indikator hasil. Baru terlihat belakangan, misalnya CRR dan IKM.</dd><dt>POBO</dt><dd>Pendapatan layanan dibagi biaya operasional. Investasi tidak ikut dihitung.</dd><dt>CRR</dt><dd>Cost Recovery Rate: pendapatan layanan dibagi total belanja, termasuk investasi. Hasilnya biasanya lebih rendah daripada POBO.</dd><dt>Hari perawatan</dt><dd>Dari sensus harian pasien yang masih dirawat. Dipakai untuk BOR dan TOI.</dd><dt>Lama dirawat</dt><dd>Dihitung saat pasien keluar. Dipakai untuk AvLOS. Jangan ditukar dengan hari perawatan.</dd></dl></div></details></div>`;
 }
 
 function tabelSimulasi() {
   const v = (k, th) => { const q = k.nilai[th]; return q ? {v:q.komp ? k.hitung(q.komp) : q.v, a:q.a || k.a} : null; }, d = KPI.filter(k => k.nilai && TAHUN.some(t => (v(k, t) || {}).a === 'simulasi'));
   const dasar = k => (SIMULASI.find(q => q.k === k.id && q.th === 2025) || {}).dasar || '';
   return `<section class="lembar"><header><div><h2>Cara membuat angka simulasi</h2><p class="redup kecil">Data asli tidak pernah diganti. Simulasi hanya mengisi KPI yang datanya tidak dipublikasikan.</p></div></header><div class="badan rapat gulir"><table class="padat" style="min-width:900px"><thead><tr><th scope="col" style="width:22%">KPI</th>${TAHUN.map(t => `<th scope="col" class="angka">${t}</th>`).join('')}<th scope="col" style="width:42%">Dasar simulasi 2025 dan 2026</th></tr></thead><tbody>
-  ${d.map(k => `<tr><td>${kn(k.id, k.pendek)}</td>${TAHUN.map(t => { const q = v(k, t); return `<td class="angka"><div>${q ? fmt(q.v, 2) + (/[%‰]/.test(k.satuan) ? k.satuan : '') : '–'}</div>${q ? lencanaAsal(q.a) : ''}</td>`; }).join('')}<td class="kecil">${esc(dasar(k).replace(', diteruskan ke 2025', ', diteruskan ke 2025 dan 2026').replace('RBA 2025 belum', 'RBA 2025 dan 2026 belum'))}</td></tr>`).join('')}</tbody></table></div>
+  ${d.map(k => `<tr><td>${kn(k.kode, k.pendek)}</td>${TAHUN.map(t => { const q = v(k, t); return `<td class="angka"><div>${q ? fmt(q.v, 2) + (/[%‰]/.test(k.satuan) ? k.satuan : '') : '–'}</div>${q ? lencanaAsal(q.a) : ''}</td>`; }).join('')}<td class="kecil">${esc(dasar(k).replace(', diteruskan ke 2025', ', diteruskan ke 2025 dan 2026').replace('RBA 2025 belum', 'RBA 2025 dan 2026 belum'))}</td></tr>`).join('')}</tbody></table></div>
   <div class="badan" style="padding-top:14px"><ul class="kecil redup" style="padding-left:20px;display:grid;gap:6px;max-width:88ch"><li>Tren 2020–2024 mencakup masa pandemi dan hanya lima titik, jadi garisnya bisa meleset jauh.</li><li>BOR, AvLOS, TOI, dan BTO diteruskan sendiri-sendiri. Bila dihitung silang, hasilnya tidak persis cocok.</li><li>Capaian pertumbuhan pendapatan 2025 dan 2026 pasti 100%, karena simulasi dan targetnya memakai angka yang sama.</li><li>Bila data resmi didapat, isi lewat halaman perspektif. Angka simulasinya langsung tergantikan.</li></ul></div></section>`;
 }
 function hData() {
@@ -1652,7 +1789,7 @@ function hData() {
   ${tabelSimulasi()}
   <section class="lembar"><header><h2>Dokumen sumber</h2></header><div class="badan rapat gulir"><table><thead><tr><th scope="col">Dokumen</th><th scope="col">Yang dipakai</th></tr></thead><tbody>${Object.keys(SUMBER).map(k => `<tr><td>${tautan(k)}</td><td>${esc(SUMBER[k].isi)}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="lembar"><header><h2>Batasan data</h2></header><div class="badan"><ul style="padding-left:20px;display:grid;gap:8px;max-width:84ch">
-    <li>CRR 2023 (44,4%) dan 2024 (51%) adalah estimasi dari asumsi subsidi di RBA. Realisasi belanja RSUD belum ditemukan.</li>
+    <li>CRR 2023 (44,4%) dan 2024 (51%), serta POBO 2024 (52,07%), adalah estimasi dari asumsi subsidi dan anggaran di RBA. Realisasi belanja RSUD belum ditemukan.</li>
     <li>Pendapatan terhadap target 2023 (103,2%) adalah estimasi, karena pembandingnya prognosa pendapatan di RBA 2024, bukan target awal 2023.</li>
     <li>INM tidak diisi simulasi. Kepuasan Juni 2023 dan INM Oktober–Desember 2026 dibiarkan kosong.</li>
     <li>Jumlah tempat tidur berbeda antardokumen: 109 di Buku Profil, 126 di Dinkes Riau. BOR di Buku Profil cocok dengan 109, sedangkan TOI dan BTO cocok dengan 126.</li>
@@ -1673,9 +1810,9 @@ function dlgKpi(id) {
   const k = KPI.find(q => q.id === id), x = hasilKpi(k), n = x.n, isi = S.kpi[`${id}|${S.tahun}`], sat = k.satuan === 'indeks' ? '' : k.satuan;
   const seri = [...new Set([...Object.keys(k.nilai || {}).map(Number), ...TAHUN])].sort().map(t => { const q = nilaiKpi(k, t); return [t, q && q.v, q && q.a === 'simulasi']; }).filter(q => q[1] != null);
   const komp = (n && n.komp) || {}, g = x.t && !k.lapor ? (Array.isArray(x.t.v) ? [{v:x.t.v[0], l:`Batas bawah ${fmt(x.t.v[0], 2)}`}, {v:x.t.v[1], l:`Batas atas ${fmt(x.t.v[1], 2)}`}] : [{v:x.t.v, l:`Target ${teksTarget(x.t, sat)}`}]) : [];
-  bukaDlg(`${kepalaDlg(`<span class="kode">${k.id}</span> ${esc(k.nama)}`, `${esc(k.sasaran)}. Tahun ${S.tahun}.`)}<div class="db">
+  bukaDlg(`${kepalaDlg(`<span class="kode">${k.kode}</span> ${esc(k.nama)}`, `${esc(k.sasaran)}. Tahun ${S.tahun}.`)}<div class="db">
     <div class="baris-tb" style="gap:14px"><span style="font-size:2rem;font-weight:700;line-height:1">${n ? esc(denganSatuan(n.v, sat)) : x.sembunyi ? 'Simulasi disembunyikan' : 'Belum ada data'}</span>${n ? lencanaAsal(n.a) : ''}${status(x.w, x.cap == null ? null : `${NAMA_W[x.w]} ${f1(x.cap)}%`)}</div>
-    <dl class="pasangan"><dt>Rumus</dt><dd>${esc(k.rumus)}</dd><dt>Arah</dt><dd>${ARAH[x.t ? x.t.jenis : k.jenis]}</dd><dt>Target dipakai</dt><dd>${x.t ? `${esc(teksTarget(x.t, k.satuan))} (${esc(x.t.s)})` : '–'}${k.catTarget ? `<br><span class="redup">${esc(k.catTarget)}</span>` : ''}</dd><dt>Memenuhi target</dt><dd>${x.ok == null ? '–' : x.ok ? 'Ya' : 'Tidak'}</dd><dt>Pemilik data</dt><dd>${esc(k.data)}</dd><dt>Jenis</dt><dd>${k.tipe === 'lead' ? 'Lead, pendorong hasil' : 'Lag, hasil akhir'}${k.modal ? `. ${k.modal}` : ''}</dd>
+    <dl class="pasangan"><dt>Rumus</dt><dd>${esc(k.rumus)}</dd><dt>Arah</dt><dd>${ARAH[x.t ? x.t.jenis : k.jenis]}</dd><dt>Target dipakai</dt><dd>${x.t ? `${esc(teksTarget(x.t, k.satuan))} (${esc(x.t.s)})` : '–'}${k.catTarget ? `<br><span class="redup">${esc(k.catTarget)}</span>` : ''}</dd><dt>Memenuhi target</dt><dd>${x.ok == null ? '–' : (x.ok ? 'Ya' : 'Tidak') + (x.t.jenis === 3 ? '. ' + ketKpi(x) : '')}</dd><dt>Pemilik data</dt><dd>${esc(k.data)}</dd><dt>Jenis</dt><dd>${k.tipe === 'lead' ? 'Lead, pendorong hasil' : 'Lag, hasil akhir'}${k.modal ? `. ${k.modal}` : ''}</dd>
       ${n ? `<dt>${n.a === 'simulasi' && !n.ubah ? 'Dasar simulasi' : 'Catatan'}</dt><dd>${esc(n.c) || '–'}</dd>${n.s ? `<dt>Sumber</dt><dd>${k.id === 'C1' && S.tahun === 2024 ? tautan('skm1') + '<br>' : ''}${k.id === 'C1' && S.tahun === 2025 ? tautan('ikm25a') + '<br>' + tautan('ikm25b') : tautan(n.s)}</dd>` : ''}` : ''}</dl>
     ${(m => m ? `<div class="pesan"><p>Diubah oleh <b>${esc(m.oleh)}</b>, ${esc(waktuTeks(m.waktu))}. <a href="#/riwayat" data-aksi="tutup-lanjut">Lihat riwayat</a></p></div>` : '')(n && n.ubah && metaUbahan('kpi', `${k.id}|${S.tahun}`))}
     ${seri.length > 1 ? `<div><h3 style="margin-bottom:6px">Perkembangan</h3>${wadahGrafik({judul:k.nama, x:seri.map(q => q[0]), y:seri.map(q => q[1]), sim:seri.map(q => q[2]), satuan:sat, garis:g, tinggi:220, tengah:true})}${seri.some(q => q[2]) ? '<p class="redup kecil" style="padding-top:6px">Garis putus-putus dan titik kosong adalah simulasi.</p>' : ''}</div>` : ''}
@@ -1703,7 +1840,7 @@ function bacaFormKpi(f) {
 
 function dlgProfil(kk) {
   const i = INM.find(q => q.k === kk);
-  bukaDlg(`${kepalaDlg(`<span class="kode">${i.kode}</span> ${esc(i.nama)}`, esc(i.kel))}<div class="db"><dl class="pasangan"><dt>Pembilang</dt><dd>${esc(i.num)}</dd><dt>Penyebut</dt><dd>${esc(i.den)}</dd><dt>Target</dt><dd>${i.jenis === 2 ? '≤' : i.target === 100 ? '' : '≥'} ${fmt(i.target, 2)}${i.indeks ? ' (indeks)' : '%'}</dd><dt>Perhatikan</dt><dd>${esc(i.eks)}</dd><dt>Pengumpul data</dt><dd>${esc(i.unit)} (praktik umum, tiap RS menetapkan sendiri)</dd><dt>Sumber</dt><dd>${tautan('pmk30')}</dd></dl>
+  bukaDlg(`${kepalaDlg(`<span class="kode">${i.kode}</span> ${esc(i.nama)}`, esc(i.kel))}<div class="db"><dl class="pasangan"><dt>Pembilang</dt><dd>${esc(i.num)}</dd><dt>Penyebut</dt><dd>${esc(i.den)}</dd><dt>Target</dt><dd>${i.jenis === 2 ? '≤' : i.target === 100 ? '' : '≥'} ${fmt(i.target, 2)}${i.indeks ? ' (indeks)' : '%'}</dd><dt>Perhatikan</dt><dd>${esc(i.eks)}</dd><dt>Pengumpul data</dt><dd>${esc(i.unit)} (praktik umum, tiap RS menetapkan sendiri)</dd>${i.p10 && i.p10 !== i.kode ? `<dt>Nomor</dt><dd>${i.kode} menurut urutan PMK 30/2022. Di Modul Pertemuan 10 tertulis ${i.p10}.</dd>` : ''}<dt>Sumber</dt><dd>${tautan('pmk30')}</dd></dl>
     <div class="baris-tb"><button class="tb" data-aksi="tren-dari" data-k="${i.k}">Lihat tren ${esc(kecil(i.pendek))}</button></div></div>`);
 }
 
@@ -1723,7 +1860,7 @@ function hitungBarisInm(tr) {
   if (n != null || d != null) { if (n == null || d == null) galat = 'Lengkapi pembilang dan penyebut'; else if (d <= 0) galat = 'Penyebut harus lebih dari 0'; else if (n < 0 || n > d) galat = 'Pembilang tidak boleh melebihi penyebut'; else eV.value = bulat(n / d * 100, 2); }
   eV.disabled = n != null && d != null && !galat;
   const v = q('v'); if (!galat && v != null && (v < 0 || v > 100)) galat = 'Isi antara 0 dan 100';
-  const c = galat || v == null ? null : pencapaianInm(i, v);
+  const c = galat || v == null ? null : pencapaianInm(i, n != null && d > 0 ? n / d * 100 : v);   // dari angka utuh, bukan persen yang sudah dibulatkan
   h.innerHTML = galat ? `<span class="galat">${galat}</span>` : c == null ? '<span class="redup">–</span>' : status(warna(c), `${fmt(c, 2)}%`);
   return {k:i.k, v, n:galat ? null : n, d:galat ? null : d, galat};
 }
@@ -1731,7 +1868,7 @@ function hitungBarisInm(tr) {
 function dlgInisiatif(a) {
   const baru = !a.id;
   bukaDlg(`${kepalaDlg(baru ? 'Tambah inisiatif' : 'Ubah inisiatif', `Untuk penilaian tahun ${S.tahun}`)}<form id="f-aksi" data-id="${esc(a.id || '')}"><div class="db"><div class="kisi">
-    <label class="medan penuh"><span>KPI atau INM yang dituju</span><select name="tuju">${`<optgroup label="KPI BSC">${pilihan(KPI.map(k => ['kpi|' + k.id, `${k.id} ${k.nama}`]), a.jenis + '|' + a.ref)}</optgroup><optgroup label="INM">${pilihan(INM.map(i => ['inm|' + i.k, `${i.kode} ${i.nama}`]), a.jenis + '|' + a.ref)}</optgroup>`}</select></label>
+    <label class="medan penuh"><span>KPI atau INM yang dituju</span><select name="tuju">${`<optgroup label="KPI BSC">${pilihan(KPI.map(k => ['kpi|' + k.id, `${k.kode} ${k.nama}`]), a.jenis + '|' + a.ref)}</optgroup><optgroup label="INM">${pilihan(INM.map(i => ['inm|' + i.k, `${i.kode} ${i.nama}`]), a.jenis + '|' + a.ref)}</optgroup>`}</select></label>
     <label class="medan penuh"><span>Penyebab</span><textarea name="sebab" maxlength="600">${esc(a.sebab || '')}</textarea></label>
     <label class="medan"><span>Dasar penyebab</span><select name="bukti">${pilihan([['dugaan', 'Masih dugaan'], ['dokumen', 'Tercatat di dokumen']], a.bukti || 'dugaan')}</select></label>
     <label class="medan"><span>Status pelaksanaan</span><select name="status">${pilihan(STATUS_AKSI.map(s => [s, s]), a.status || STATUS_AKSI[0])}</select></label>
@@ -1748,11 +1885,11 @@ function dlgYakin(j, t, tombol, aksi) { bukaDlg(`${kepalaDlg(esc(j))}<div class=
    8. NAVIGASI DAN PERISTIWA
    ===================================================================== */
 const RUTE = {
-  ringkasan:['Ringkasan', hRingkasan], banding:['Perbandingan tahun', hBanding], laporan:['Laporan lengkap', hLaporan], semua:['Semua KPI (16)', hSemua], kalkulator:['Kalkulator KPI', hKalkulator], keuangan:['Keuangan', () => hPerspektif('K')], pelanggan:['Pelanggan', () => hPerspektif('C')], proses:['Proses internal', () => hPerspektif('I')], pembelajaran:['Pembelajaran', () => hPerspektif('L')],
+  ringkasan:['Ringkasan', hRingkasan], banding:['Perbandingan tahun', hBanding], laporan:['Laporan lengkap', hLaporan], semua:[`Semua KPI (${KPI.length})`, hSemua], uji:['Uji data (23 indikator)', hUji], kalkulator:['Kalkulator KPI', hKalkulator], keuangan:['Keuangan', () => hPerspektif('K')], pelanggan:['Pelanggan', () => hPerspektif('C')], proses:['Proses internal', () => hPerspektif('I')], pembelajaran:['Pembelajaran', () => hPerspektif('L')],
   peta:['Peta strategi', hPeta], pohon:['Pohon KPI', hPohon], medis:['INM wilayah medis', () => hInm('m')], manajerial:['INM wilayah manajerial', () => hInm('n')], gabungan:['INM gabungan (13)', () => hInm('s')], tren:['Tren bulanan', hTren], pelaporan:['Pelaporan bulanan', hPelaporan],
   inisiatif:['Inisiatif', hInisiatif], riwayat:['Riwayat perubahan', hRiwayat], panduan:['Panduan', hPanduan], data:['Data dan sumber', hData]
 };
-const MENU = [['', ['ringkasan', 'banding', 'laporan']], ['Balanced Scorecard', ['keuangan', 'pelanggan', 'proses', 'pembelajaran', 'semua', 'peta', 'pohon']], ['Indikator Nasional Mutu', ['medis', 'manajerial', 'gabungan', 'tren', 'pelaporan']], ['Tindak lanjut', ['inisiatif', 'riwayat']], ['Bantuan', ['kalkulator', 'panduan', 'data']]];
+const MENU = [['', ['ringkasan', 'banding', 'laporan']], ['Balanced Scorecard', ['keuangan', 'pelanggan', 'proses', 'pembelajaran', 'semua', 'peta', 'pohon']], ['Indikator Nasional Mutu', ['medis', 'manajerial', 'gabungan', 'tren', 'pelaporan']], ['Tindak lanjut', ['inisiatif', 'riwayat']], ['Alat hitung', ['uji', 'kalkulator']], ['Bantuan', ['panduan', 'data']]];
 const ruteKini = () => { const r = location.hash.replace(/^#\//, ''); return RUTE[r] ? r : 'ringkasan'; };
 function gambarMenu(r) {
   const h = skorBsc(), w = {keuangan:h.p.K, pelanggan:h.p.C, proses:h.p.I, pembelajaran:h.p.L};
@@ -1780,6 +1917,7 @@ const AKSI = {
   kpi:e => dlgKpi(e.dataset.id), 'profil-inm':e => dlgProfil(e.dataset.k), 'isi-inm':e => dlgInm(+e.dataset.b),
   'kpi-awal':e => kirim([{jenis:'kpi', kunci:`${e.dataset.id}|${S.tahun}`, nilai:null}], 'Data awal dikembalikan'),
   'inm-awal':e => kirim([{jenis:'inm', kunci:`${S.tahun}-${e.dataset.b}`, nilai:null}], 'Data awal dikembalikan'),
+  'uji-kosong':() => { uji = UJI_KOSONG(); simpanUji(); tampil(); roti('Semua isian uji dikosongkan'); },
   'kalk-kosong':() => { kalk.isi = {}; tampil(); }, 'kalk-data':() => { const q = soalKalk(), n = nilaiKpi(KPI.find(k => k.id === q.id), S.tahun); kalk.isi = n.komp ? {...n.komp} : {v:n.v}; tampil(); },
   masuk:() => dlgMasuk(), keluar:() => { keluar(); gambarSinkron(); roti('Anda sudah keluar'); }, 'cek-server':() => segarkan(true),
   'ke-data':e => { if (e.dataset.th) { S.tahun = +e.dataset.th; simpan(); } location.hash = e.getAttribute('href'); },
@@ -1790,13 +1928,13 @@ const AKSI = {
   sorot:e => sorotPeta($('#peta').dataset.sorot === e.dataset.id ? 'utama' : e.dataset.id), 'sorot-utama':() => sorotPeta('utama'),
   lipat:e => { const k = e.dataset.k; lipatan.has(k) ? lipatan.delete(k) : lipatan.add(k); tampil(); const b = $(`[data-k="${k}"].lipat`); if (b) b.focus(); },
   'buka-tw':e => { S.periodeS = e.dataset.p; simpan(); location.hash = '#/gabungan'; }, 'tren-dari':e => { trenKini = e.dataset.k; dlg().close(); if (ruteKini() === 'tren') tampil(); else location.hash = '#/tren'; },
-  'inisiatif-baru':e => dlgInisiatif({jenis:e.dataset.jenis || 'kpi', ref:e.dataset.ref || 'K1'}), 'inisiatif-ubah':e => dlgInisiatif(daftarInisiatif().find(a => a.id === e.dataset.id)),
+  'inisiatif-baru':e => dlgInisiatif({jenis:e.dataset.jenis || 'kpi', ref:e.dataset.ref || 'K4'}), 'inisiatif-ubah':e => dlgInisiatif(daftarInisiatif().find(a => a.id === e.dataset.id)),
   'inisiatif-hapus':e => kirim([{jenis:'aksi', kunci:e.dataset.id, nilai:INISIATIF_AWAL.some(a => a.id === e.dataset.id) ? {hapus:true} : null}], 'Inisiatif dihapus'),
   ekspor:() => { unduh('rapor-rsud-rokan-hulu.json', JSON.stringify({...S, ...(bersama() ? {riwayat:[]} : {}), diunduh:new Date().toISOString()}, null, 2), 'application/json'); roti('Cadangan diunduh'); },
   impor:() => $('#berkas').click(),
   'atur-ulang':() => bersama() ? (tunda = {ops:semuaUbahan().map(([jenis, kunci]) => ({jenis, kunci, nilai:null})), pesan:'Semua data kembali ke data awal'}, tunda.ops.length ? dlgYakin('Kembalikan semua ke data awal?', `${tunda.ops.length} data yang pernah diubah akan kembali ke data awal untuk semua orang. Riwayatnya tetap tersimpan dan setiap perubahan bisa dibatalkan.`, 'Kembalikan semua', 'jalankan') : roti('Semua angka sudah sama dengan data awal')) : dlgYakin('Hapus semua isian?', 'Realisasi KPI, data INM, dan inisiatif yang Anda isi akan dihapus dari browser ini. Data awal dari dokumen tetap ada. Unduh cadangan dulu bila masih diperlukan.', 'Hapus semua isian', 'atur-ulang-ya'),
   'atur-ulang-ya':() => { const t = S.tema; S = AWAL(); S.tema = t; dlg().close(); ubah('Semua isian dihapus'); },
-  'csv-bsc':() => { const h = skorBsc(), u = skorBsc(S.tahun, false); unduh(`BSC RSUD Rokan Hulu ${S.tahun}.csv`, csv([['Kode', 'Perspektif', 'KPI', 'Satuan', 'Target', 'Sumber target', 'Realisasi', 'Asal data', 'Capaian (%)', 'Warna', 'Memenuhi target', 'Catatan'], ...h.kpi.map(x => [x.k.id, PERSPEKTIF[x.k.p].nama, x.k.nama, x.k.satuan, teksTarget(x.t, x.k.satuan), x.t ? x.t.s : '', x.n ? bulat(x.n.v, 2) : null, x.n ? ASAL[x.n.a].nama : 'Belum ada', x.cap, NAMA_W[x.w], x.ok == null ? '' : x.ok ? 'Ya' : 'Tidak', x.n ? x.n.c : '']), ...Object.keys(PERSPEKTIF).map(p => ['', PERSPEKTIF[p].nama, 'Nilai perspektif', '', '', '', '', '', h.p[p], NAMA_W[warna(h.p[p])]]), ['', 'Semua', S.set.simulasi ? 'Nilai rata-rata dengan simulasi' : 'Nilai rata-rata tanpa simulasi', '', '', '', '', '', h.total, NAMA_W[warna(h.total)]], ...(S.set.simulasi ? [['', 'Semua', 'Nilai rata-rata tanpa simulasi', '', '', '', '', '', u.total, u.lengkap ? NAMA_W[warna(u.total)] : 'Belum lengkap']] : [])]), 'text/csv;charset=utf-8'); roti('Berkas CSV diunduh'); },
+  'csv-bsc':() => { const h = skorBsc(), u = skorBsc(S.tahun, false); unduh(`BSC RSUD Rokan Hulu ${S.tahun}.csv`, csv([['Kode', 'Perspektif', 'KPI', 'Satuan', 'Target', 'Sumber target', 'Realisasi', 'Asal data', 'Capaian (%)', 'Warna', 'Memenuhi target', 'Catatan'], ...h.kpi.map(x => [x.k.kode, PERSPEKTIF[x.k.p].nama, x.k.nama, x.k.satuan, teksTarget(x.t, x.k.satuan), x.t ? x.t.s : '', x.n ? bulat(x.n.v, 2) : null, x.n ? ASAL[x.n.a].nama : 'Belum ada', x.cap, NAMA_W[x.w], x.ok == null ? '' : x.ok ? 'Ya' : 'Tidak', x.n ? x.n.c : '']), ...Object.keys(PERSPEKTIF).map(p => ['', PERSPEKTIF[p].nama, 'Nilai perspektif', '', '', '', '', '', h.p[p], NAMA_W[warna(h.p[p])]]), ['', 'Semua', S.set.simulasi ? 'Nilai rata-rata dengan simulasi' : 'Nilai rata-rata tanpa simulasi', '', '', '', '', '', h.total, NAMA_W[warna(h.total)]], ...(S.set.simulasi ? [['', 'Semua', 'Nilai rata-rata tanpa simulasi', '', '', '', '', '', u.total, u.lengkap ? NAMA_W[warna(u.total)] : 'Belum lengkap']] : [])]), 'text/csv;charset=utf-8'); roti('Berkas CSV diunduh'); },
   'csv-inm':() => { const b = [['Tahun', 'Bulan', 'Kode', 'Indikator', 'Pembilang', 'Penyebut', 'Capaian', 'Target', 'Pencapaian (%)', 'Memenuhi standar', 'Warna', 'Asal data', 'Catatan']]; TAHUN.forEach(th => BULAN.forEach((n, m) => INM.forEach(i => { const s = selInm(th, m + 1, i.k); if (s) { const c = pencapaianInm(i, s.v); b.push([th, n, i.kode, i.nama, s.n, s.d, s.v, i.target, c, memenuhi(i.jenis, i.target, s.v) ? 'Ya' : 'Tidak', NAMA_W[warna(c)], ASAL[s.a].nama, s.j || '']); } }))); unduh('INM RSUD Rokan Hulu.csv', csv(b), 'text/csv;charset=utf-8'); roti('Berkas CSV diunduh'); },
   menu:() => { const b = $('.sampul').classList.toggle('buka-menu'); $('#tb-menu').setAttribute('aria-expanded', b); if (b) { const a = $('#nav a'); if (a) a.focus(); } },
   tema:() => { S.tema = document.documentElement.dataset.tema === 'gelap' ? 'terang' : 'gelap'; ubah(); }, cetak:() => { cetakJalan = false; try { print(); } catch (e) { /* diblokir */ }
@@ -1809,7 +1947,9 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.id === 'tahun') { S.tahun = +t.value; ubah(); }
+  if (t.matches('[data-uji], [data-uji-inm], [data-uji-t]')) t.value = tulisId(t.value);
+  else if (t.matches('[data-uji-komplain]')) { uji.komplain = t.checked; segarkanUji(); }
+  else if (t.id === 'tahun') { S.tahun = +t.value; ubah(); }
   else if (t.dataset.set) { S.set[t.dataset.set] = t.type === 'checkbox' ? t.checked : t.value; const s = t.dataset.set; ubah(); const el = $(`[data-set="${s}"]`); if (el) el.focus(); }
   else if (t.dataset.aksiUbah === 'periode') { S[ruteKini() === 'gabungan' ? 'periodeS' : 'periode'] = t.value; ubah(); $('[data-aksi-ubah="periode"]').focus(); }
   else if (t.dataset.aksiUbah === 'banding') { bandingKini = t.value; tampil(); $('[data-aksi-ubah="banding"]').focus(); }
@@ -1822,6 +1962,10 @@ document.addEventListener('change', e => {
   else if (t.id === 'berkas' && t.files[0]) { const r = new FileReader(); r.onload = () => { try { const x = JSON.parse(r.result); if (!objek(x) || x.versi !== 1) throw 0; if (bersama()) { const ops = opsMenuju(gabung(x)); if (!ops.length) return roti('Isi cadangan sama dengan data sekarang'); tunda = {ops, pesan:'Cadangan dipulihkan'}; dlgYakin('Pulihkan cadangan untuk semua orang?', `${ops.length} data di server akan diganti dengan isi cadangan. Setiap perubahan dicatat dan bisa dibatalkan.`, 'Pulihkan cadangan', 'jalankan'); return; } S = gabung(x); ubah('Cadangan dipulihkan'); } catch (_) { roti('Berkas ini bukan cadangan dari aplikasi ini. Pilih berkas JSON yang diunduh dari halaman ini.'); } }; r.readAsText(t.files[0]); t.value = ''; }
 });
 document.addEventListener('input', e => {
+  const d = e.target.dataset;
+  if (d.uji) { uji.m[d.uji] = e.target.value; segarkanUji(); return; }
+  if (d.ujiInm) { const k = e.target.closest('[data-inm-uji]').dataset.inmUji; (uji.inm[k] = uji.inm[k] || {})[d.ujiInm] = e.target.value; segarkanUji(); return; }
+  if (d.ujiT) { uji.t[d.ujiT] = e.target.value; segarkanUji(); return; }
   if (e.target.dataset.kalk && e.target.tagName === 'INPUT') { kalk.isi[e.target.dataset.kalk] = e.target.value; $('#hasil-kalk').innerHTML = hasilKalk(); return; }
   const f = e.target.closest('#f-kpi'); if (f) { const q = bacaFormKpi(f), t = targetKpi(q.k, S.tahun), c = q.galat || !t ? null : capaianBsc(t.jenis, t.v, q.v); $('#galat').textContent = ''; if (q.penuh && isFinite(q.v)) f.elements.v.value = ''; f.elements.v.disabled = q.penuh; $('#pratinjau').innerHTML = c == null ? 'Isi semua komponen agar hasil dihitung otomatis.' : `Hasil <b>${esc(denganSatuan(q.v, q.k.satuan === 'indeks' ? '' : q.k.satuan))}</b>, capaian ${status(warna(c), f1(c) + '%')}`; }
   const tr = e.target.closest('#f-inm tr[data-k]'); if (tr) { hitungBarisInm(tr); $('#galat').textContent = ''; }
